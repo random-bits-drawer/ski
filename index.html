@@ -6,7 +6,7 @@
 <title>Ski Week March 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: map on the left as the working surface, a lift-board style list on the right; stacked on phones. */
 :root {
@@ -49,7 +49,12 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 2.1rem; letter-spacing: .01em; margin: 0; line-height: 1; text-wrap: balance; }
 .sub { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
-.gate { display: flex; flex-wrap: wrap; gap: 6px; }
+html[lang="el"] { --display: "Fira Sans Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; --body: "Fira Sans", "Segoe UI", system-ui, sans-serif; }
+.hdr-r { display: grid; gap: 8px; justify-items: end; }
+.langsw { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.langsw button { font: 600 .8rem/1 var(--body); letter-spacing: .06em; border: 0; background: var(--panel); color: var(--muted); padding: 6px 10px; cursor: pointer; }
+.langsw button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.gate { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .gate button { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .04em; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 7px 12px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
 .gate button small { font-family: var(--body); font-weight: 500; font-size: .78rem; letter-spacing: 0; color: var(--muted); }
 .gate button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
@@ -207,62 +212,255 @@ button:focus-visible, .row:focus-visible, a:focus-visible { outline: 2px solid v
 <div class="wrap">
   <header>
     <div>
-      <h1>Ski Week, March 2027</h1>
-      <p class="sub">Big linked ski areas in Austria, Italy and France, with real drive routes from the four Ryanair airports you can reach from Thessaloniki that week, plus Munich on Aegean (indicative fares). Pick an airport, then a resort.</p>
+      <h1 data-i18n="title">Ski Week, March 2027</h1>
+      <p class="sub" data-i18n="sub">Big linked ski areas in Austria, Italy and France, with real drive routes from the four Ryanair airports you can reach from Thessaloniki that week, plus Munich on Aegean (indicative fares). Pick an airport, then a resort.</p>
     </div>
-    <div class="gate" id="gate" role="group" aria-label="Arrival airport"></div>
+    <div class="hdr-r">
+      <div class="langsw" id="langsw" role="group" aria-label="Language" data-i18n-aria="ariaLang"><button type="button" data-l="el" lang="el">ΕΛ</button><button type="button" data-l="en" lang="en">EN</button></div>
+      <div class="gate" id="gate" role="group" aria-label="Arrival airport" data-i18n-aria="ariaGate"></div>
+    </div>
   </header>
 
   <section class="totals" aria-labelledby="totals-title">
     <div class="totals-h">
-      <div><h2 id="totals-title">Trip totals for 2 adults</h2><p class="tsub" id="totals-sub"></p></div>
-      <div class="key"><span><i style="background:var(--seg-fly)"></i>Flights for 2</span><span><i style="background:var(--seg-bag)"></i>1 ski bag, out and back</span><span><i style="background:var(--seg-pass)"></i>Lift passes for 2</span></div>
+      <div><h2 id="totals-title" data-i18n="totalsTitle">Trip totals for 2 adults</h2><p class="tsub" id="totals-sub"></p></div>
+      <div class="key"><span><i style="background:var(--seg-fly)"></i><span data-i18n="keyFly">Flights for 2</span></span><span><i style="background:var(--seg-bag)"></i><span data-i18n="keyBag">1 ski bag, out and back</span></span><span><i style="background:var(--seg-pass)"></i><span data-i18n="keyPass">Lift passes for 2</span></span></div>
     </div>
-    <div class="outs" id="outs" role="group" aria-label="Outbound flight date"></div>
-    <div class="opts" id="opts" role="group" aria-label="Number of ski days"></div>
+    <div class="outs" id="outs" role="group" aria-label="Outbound flight date" data-i18n-aria="ariaOuts"></div>
+    <div class="opts" id="opts" role="group" aria-label="Number of ski days" data-i18n-aria="ariaOpts"></div>
     <div class="tdetail" id="tdetail"></div>
     <div class="tfoot">
-      <p>Pick an airport and a resort on the map, then the number of ski days. "Best dates" uses the real Ryanair dates that give at least that many ski days with the fewest nights; pick an outbound date to fix the day you fly out (for example a weekend arrival).</p>
-      <p>A day counts as a ski day if you reach the resort by 13:00, or if you can leave for the airport after 13:00 on the way home. Prices marked "est." aren't published yet. They're estimated from the 6-day price: 5 days at about 87% and 7 days at about 112%, the average of the areas that publish all three. Not included: accommodation, car hire, fuel, the vignette and tolls, and ski rental for the second person.</p>
+      <p data-i18n="tfoot1">Pick an airport and a resort on the map, then the number of ski days. "Best dates" uses the real Ryanair dates that give at least that many ski days with the fewest nights; pick an outbound date to fix the day you fly out (for example a weekend arrival).</p>
+      <p data-i18n="tfoot2">A day counts as a ski day if you reach the resort by 13:00, or if you can leave for the airport after 13:00 on the way home. Prices marked "est." aren't published yet. They're estimated from the 6-day price: 5 days at about 87% and 7 days at about 112%, the average of the areas that publish all three. Not included: accommodation, car hire, fuel, the vignette and tolls, and ski rental for the second person.</p>
     </div>
   </section>
 
   <div class="main">
     <div class="mapbox">
-      <svg id="map" role="img" aria-label="Map of the Alps with drive routes"></svg>
+      <svg id="map" role="img" aria-label="Map of the Alps with drive routes" data-i18n-aria="ariaMap"></svg>
       <div class="legend">
-        <span><i style="background:var(--near)"></i>under 2.5 h</span>
-        <span><i style="background:var(--mid)"></i>2.5–4 h</span>
-        <span><i style="background:var(--far)"></i>over 4 h</span>
+        <span><i style="background:var(--near)"></i><span data-i18n="lgNear">under 2.5 h</span></span>
+        <span><i style="background:var(--mid)"></i><span data-i18n="lgMid">2.5–4 h</span></span>
+        <span><i style="background:var(--far)"></i><span data-i18n="lgFar">over 4 h</span></span>
       </div>
-      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">-</button></div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in" data-i18n-aria="zin">+</button><button id="zout" aria-label="Zoom out" data-i18n-aria="zout">-</button></div>
       <div class="detail" id="detail"></div>
     </div>
 
     <aside class="panel">
       <div class="flight" id="flight"></div>
-      <div class="board-h"><span>Ski area</span><span>Drive</span><span>6-day, adult</span></div>
-      <div class="rows" id="rows" role="listbox" aria-label="Ski areas"></div>
+      <div class="board-h"><span data-i18n="bhArea">Ski area</span><span data-i18n="bhDrive">Drive</span><span data-i18n="bhPrice">6-day, adult</span></div>
+      <div class="rows" id="rows" role="listbox" aria-label="Ski areas" data-i18n-aria="ariaRows"></div>
     </aside>
   </div>
 
   <details class="nearby" id="nearby">
-    <summary><span class="nb-t">Close to home: Bansko and northern Greece</span><span class="nb-s">6 resorts by car from Thessaloniki, no flight. Click to open.</span></summary>
-    <p class="nb-intro">These work for a weekend, or as a cheap warm-up before the Alps. All are much smaller than the Alpine areas above: Bansko has 75 km of pistes, and the Greek resorts 9–22 km each. Drive times are OSRM from Thessaloniki centre in free-flowing traffic; plan for about 20% more on mountain roads, and carry snow chains. Greek resorts sell day tickets, not multi-day passes, so the 6-day figure is Mon–Sat at weekday prices plus one weekend day.</p>
+    <summary><span class="nb-t" data-i18n="nbTitle">Close to home: Bansko and northern Greece</span><span class="nb-s" data-i18n="nbSub">6 resorts by car from Thessaloniki, no flight. Click to open.</span></summary>
+    <p class="nb-intro" data-i18n="nbIntro">These work for a weekend, or as a cheap warm-up before the Alps. All are much smaller than the Alpine areas above: Bansko has 75 km of pistes, and the Greek resorts 9–22 km each. Drive times are OSRM from Thessaloniki centre in free-flowing traffic; plan for about 20% more on mountain roads, and carry snow chains. Greek resorts sell day tickets, not multi-day passes, so the 6-day figure is Mon–Sat at weekday prices plus one weekend day.</p>
     <div class="nb-grid" id="nb-grid"></div>
-    <p class="nb-foot">Piste km, altitude, lifts and ratings: skiresort.info, checked 24 Dec 2026. Prices: Bansko and Kaimaktsalan are the official 2026/27 lists; Vasilitsa is the official 2025/26 list (2026/27 not out yet); Seli, 3-5 Pigadia and Elatochori are skiresort.info figures and may be a season old.</p>
+    <p class="nb-foot" data-i18n="nbFoot">Piste km, altitude, lifts and ratings: skiresort.info, checked 24 Dec 2026. Prices: Bansko and Kaimaktsalan are the official 2026/27 lists; Vasilitsa is the official 2025/26 list (2026/27 not out yet); Seli, 3-5 Pigadia and Elatochori are skiresort.info figures and may be a season old.</p>
   </details>
 
   <section class="notes">
-    <div><h3>Drive times</h3><p>Routes and times come from OSRM (OpenStreetMap routing) for free-flowing traffic. The "plan for" time adds 20% for winter roads and one stop. Saturday changeover traffic on the Inntal, Brenner and Tauern motorways can add more.</p></div>
-    <div><h3>Lift passes</h3><p>6-day prices in EUR for 2026/27 high season, which covers 1–7 March. <span class="status official">official</span> means the operator's own price list. <span class="status">third-party</span> means a price aggregator (mostly schneehoehen.de) because the operator hadn't published yet. <span class="status last">last season</span> means 2025/26. All prices are adult rates.</p></div>
-    <div><h3>Tolls</h3><p>Austria: motorway vignette (digital, asfinag.at), plus separate tolls for the Brenner motorway and the Arlberg tunnel. Switzerland: annual vignette. Italy and France: pay at the toll booths; the Mont Blanc and Fréjus tunnels are tolled separately (roughly €60 one way or €75 return at 2025 prices). Mountain passes closed in winter (Petit-Saint-Bernard, Mont-Cenis, Galibier, Staller Sattel and others) are avoided in every route. German motorways are free. The "via" line under each route lists the countries it passes through.</p></div>
-    <div><h3>Flights</h3><p>Ryanair fares per person, re-checked 23 Dec 2026 (outbound 25 Feb to 6 Mar, return 4 to 15 Mar). Munich is Aegean, daily, with an indicative fare (about €150 return) and a €50-70 ski fee each way. Local times. The trip total is flights for two, one ski bag out and back (€45 each way online) and two lift passes for the chosen number of days. Accommodation and the car aren't included.</p></div>
+    <div><h3 data-i18n="nDriveH">Drive times</h3><p data-i18n="nDrive">Routes and times come from OSRM (OpenStreetMap routing) for free-flowing traffic. The "plan for" time adds 20% for winter roads and one stop. Saturday changeover traffic on the Inntal, Brenner and Tauern motorways can add more.</p></div>
+    <div><h3 data-i18n="nPassH">Lift passes</h3><p data-i18n="nPass">6-day prices in EUR for 2026/27 high season, which covers 1–7 March. <span class="status official">official</span> means the operator's own price list. <span class="status">third-party</span> means a price aggregator (mostly schneehoehen.de) because the operator hadn't published yet. <span class="status last">last season</span> means 2025/26. All prices are adult rates.</p></div>
+    <div><h3 data-i18n="nTollH">Tolls</h3><p data-i18n="nToll">Austria: motorway vignette (digital, asfinag.at), plus separate tolls for the Brenner motorway and the Arlberg tunnel. Switzerland: annual vignette. Italy and France: pay at the toll booths; the Mont Blanc and Fréjus tunnels are tolled separately (roughly €60 one way or €75 return at 2025 prices). Mountain passes closed in winter (Petit-Saint-Bernard, Mont-Cenis, Galibier, Staller Sattel and others) are avoided in every route. German motorways are free. The "via" line under each route lists the countries it passes through.</p></div>
+    <div><h3 data-i18n="nFlightH">Flights</h3><p data-i18n="nFlight">Ryanair fares per person, re-checked 23 Dec 2026 (outbound 25 Feb to 6 Mar, return 4 to 15 Mar). Munich is Aegean, daily, with an indicative fare (about €150 return) and a €50-70 ski fee each way. Local times. The trip total is flights for two, one ski bag out and back (€45 each way online) and two lift passes for the chosen number of days. Accommodation and the car aren't included.</p></div>
   </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
+// ---- Language: Greek by default, English with the EN switch or ?lang=en ----
+let LANG = "el";
+try { const q = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("skilang"); LANG = q === "en" || q === "el" ? q : s === "en" ? "en" : "el"; } catch (e) {}
+const EL = () => LANG === "el";
+const I18N = {
+  en: {
+    docTitle: "Ski Week, March 2027",
+    title: "Ski Week, March 2027",
+    sub: "Big linked ski areas in Austria, Italy and France, with real drive routes from the four Ryanair airports you can reach from Thessaloniki that week, plus Munich on Aegean (indicative fares). Pick an airport, then a resort.",
+    totalsTitle: "Trip totals for 2 adults", keyFly: "Flights for 2", keyBag: "1 ski bag, out and back", keyPass: "Lift passes for 2",
+    tfoot1: "Pick an airport and a resort on the map, then the number of ski days. \"Best dates\" uses the real Ryanair dates that give at least that many ski days with the fewest nights; pick an outbound date to fix the day you fly out (for example a weekend arrival).",
+    tfoot2: "A day counts as a ski day if you reach the resort by 13:00, or if you can leave for the airport after 13:00 on the way home. Prices marked \"est.\" aren't published yet. They're estimated from the 6-day price: 5 days at about 87% and 7 days at about 112%, the average of the areas that publish all three. Not included: accommodation, car hire, fuel, the vignette and tolls, and ski rental for the second person.",
+    lgNear: "under 2.5 h", lgMid: "2.5–4 h", lgFar: "over 4 h",
+    bhArea: "Ski area", bhDrive: "Drive", bhPrice: "6-day, adult",
+    nbTitle: "Close to home: Bansko and northern Greece", nbSub: "6 resorts by car from Thessaloniki, no flight. Click to open.",
+    nbIntro: "These work for a weekend, or as a cheap warm-up before the Alps. All are much smaller than the Alpine areas above: Bansko has 75 km of pistes, and the Greek resorts 9–22 km each. Drive times are OSRM from Thessaloniki centre in free-flowing traffic; plan for about 20% more on mountain roads, and carry snow chains. Greek resorts sell day tickets, not multi-day passes, so the 6-day figure is Mon–Sat at weekday prices plus one weekend day.",
+    nbFoot: "Piste km, altitude, lifts and ratings: skiresort.info, checked 24 Dec 2026. Prices: Bansko and Kaimaktsalan are the official 2026/27 lists; Vasilitsa is the official 2025/26 list (2026/27 not out yet); Seli, 3-5 Pigadia and Elatochori are skiresort.info figures and may be a season old.",
+    nDriveH: "Drive times", nDrive: "Routes and times come from OSRM (OpenStreetMap routing) for free-flowing traffic. The \"plan for\" time adds 20% for winter roads and one stop. Saturday changeover traffic on the Inntal, Brenner and Tauern motorways can add more.",
+    nPassH: "Lift passes", nPass: "6-day prices in EUR for 2026/27 high season, which covers 1–7 March. <span class=\"status official\">official</span> means the operator's own price list. <span class=\"status\">third-party</span> means a price aggregator (mostly schneehoehen.de) because the operator hadn't published yet. <span class=\"status last\">last season</span> means 2025/26. All prices are adult rates.",
+    nTollH: "Tolls", nToll: "Austria: motorway vignette (digital, asfinag.at), plus separate tolls for the Brenner motorway and the Arlberg tunnel. Switzerland: annual vignette. Italy and France: pay at the toll booths; the Mont Blanc and Fréjus tunnels are tolled separately (roughly €60 one way or €75 return at 2025 prices). Mountain passes closed in winter (Petit-Saint-Bernard, Mont-Cenis, Galibier, Staller Sattel and others) are avoided in every route. German motorways are free. The \"via\" line under each route lists the countries it passes through.",
+    nFlightH: "Flights", nFlight: "Ryanair fares per person, re-checked 23 Dec 2026 (outbound 25 Feb to 6 Mar, return 4 to 15 Mar). Munich is Aegean, daily, with an indicative fare (about €150 return) and a €50-70 ski fee each way. Local times. The trip total is flights for two, one ski bag out and back (€45 each way online) and two lift passes for the chosen number of days. Accommodation and the car aren't included.",
+    ariaGate: "Arrival airport", ariaOuts: "Outbound flight date", ariaOpts: "Number of ski days", ariaMap: "Map of the Alps with drive routes", ariaRows: "Ski areas", zin: "Zoom in", zout: "Zoom out", ariaLang: "Language",
+    est: "est.", free: "free", twoAdults: "2 adults", out: "Out", back: "Back",
+    flTitle: (ap, name) => `SKG to ${ap} and back · ${name}`,
+    flNote: (pp, both, n) => `${pp} per person, ${both} for you both. These are the flights for the ${n}-day option above.`,
+    arrHotel: (arr, eta, name, reach) => `Land ${arr}, which would put you at the resort around ${eta}. Sleep near ${name} and drive up in the morning (there by about ${reach}).`,
+    arrOk: (arr, eta) => `Land ${arr}, at the resort around ${eta}. No airport night needed.`,
+    depHotel: (dep, leave, name, date) => `For the ${dep} flight you'd leave the resort at ${leave}. Sleep near ${name} the night before (${date}).`,
+    depOk: leave => `Leave the resort by ${leave}.`, morning: " Time for a morning ski first.",
+    nbFrom: (dkm, plan) => `from Thessaloniki, ${dkm} km; plan ${plan}`, nbSix: "6 days of lift passes for 2",
+    pk: (km, lifts, alt, rating) => `<b>${km} km</b> of pistes · ${lifts} lifts · ${alt} m${rating ? ` · rated ${rating}/5 by skiresort.info` : ""}`,
+    easy: "Easy", inter: "Intermediate", diff: "Difficult", blue: "Blue", greenBlue: "Green + blue", red: "Red", black: "Black",
+    priceSrc: "Price source", read: "Read:", official: "Official site", statsLink: "Stats, piste map and test report (skiresort.info)", dirs: "Directions", videos: "Videos:", videosYt: "Videos (YouTube search):",
+    detTitle: (ap, base) => `${ap} to ${base}`,
+    driveK: plan => `drive, plan for ${plan}`, via: v => `via ${v}`, tripK: n => `trip for 2, ${n} ski days`,
+    arrival: "Arrival", ret: "Return", flyOut: "Fly out", lands: (t, p) => `lands ${t} · ${p}`, weekend: "weekend", best: "Best dates",
+    totalsSub: (name, ap, base, rname) => `${name} (${ap}) to ${base}, ${rname}. Flights from Thessaloniki.`,
+    nDays: n => `${n} ski days`, notPossible: "Not possible", noDates: n => `No flight dates give ${n} days here`,
+    eachLine: (each, nights, d1, d2) => `${each} each · ${nights} nights · ${d1} to ${d2}`,
+    spare: (ski, sp) => ` The flights allow ${ski} ski days, so you have ${sp} spare day${sp > 1 ? "s" : ""} (rest, or buy a longer pass).`,
+    estimate: "estimate", barAria: (f, b, p) => `Flights ${f}, ski bag ${b}, passes ${p}`,
+    flFor2: "Flights for 2", flSmall: (c, o, b) => `${c}. Out ${o}, back ${b}, per person`,
+    bag1: "1 ski bag, out and back", bagDefault: "€45 per one-way flight when you book online (€50 later)",
+    passFor2: n => `${n}-day lift pass for 2`, passSmall: (v, st) => `${v} per adult, ${st}`,
+    total2: "Total for 2 adults", totalSmall: (pp, pd) => `${pp} per person · ${pd} per ski day`,
+    nightsH: "Nights", firstNight: "first night", lastNight: "last night",
+    nightsTxt: (n, r, h, which) => `${n} in total: ${r} at the resort${h ? `, ${h} near the airport (${which.join(" and ")})` : ", no airport hotel"}.`,
+    skiDaysH: "Ski days", skiDaysTxt: (n, d1, d2) => `${n} on the pass, ${d1} to ${d2}.`, gettingH: "Getting there and back",
+    fromAp: (name, tm, ap) => `${name}: ${tm} from ${ap}`, loadErr: "The route data didn't load. Reload the page to try again.",
+    st: { official: "official", thirdparty: "third-party", last: "last season", partial: "partial" },
+    pill: s => `${I18N.en.st[s]} pass price`
+  },
+  el: {
+    docTitle: "Εβδομάδα σκι, Μάρτιος 2027",
+    title: "Εβδομάδα σκι, Μάρτιος 2027",
+    sub: "Μεγάλα συνδεδεμένα χιονοδρομικά σε Αυστρία, Ιταλία και Γαλλία, με πραγματικές οδικές διαδρομές από τα τέσσερα αεροδρόμια της Ryanair που φτάνετε από τη Θεσσαλονίκη εκείνη την εβδομάδα, συν το Μόναχο με την Aegean (ενδεικτικές τιμές). Διαλέξτε αεροδρόμιο και μετά χιονοδρομικό.",
+    totalsTitle: "Συνολικό κόστος για 2 ενήλικες", keyFly: "Πτήσεις για 2", keyBag: "1 θήκη σκι, πήγαινε-έλα", keyPass: "Ski pass για 2",
+    tfoot1: "Διαλέξτε αεροδρόμιο και χιονοδρομικό στον χάρτη και μετά τον αριθμό ημερών σκι. Οι «Καλύτερες ημερομηνίες» χρησιμοποιούν τις πραγματικές πτήσεις της Ryanair που δίνουν τουλάχιστον τόσες ημέρες σκι με τις λιγότερες διανυκτερεύσεις. Διαλέξτε ημερομηνία αναχώρησης για να κλειδώσετε την ημέρα που πετάτε (π.χ. άφιξη Σαββατοκύριακο).",
+    tfoot2: "Μια ημέρα μετράει ως ημέρα σκι αν φτάνετε στο θέρετρο έως τις 13:00 ή αν μπορείτε να φύγετε για το αεροδρόμιο μετά τις 13:00 την ημέρα της επιστροφής. Οι τιμές με «εκτ.» δεν έχουν ανακοινωθεί ακόμη και υπολογίζονται από την τιμή 6 ημερών: οι 5 ημέρες περίπου στο 87% και οι 7 περίπου στο 112%, ο μέσος όρος των χιονοδρομικών που δημοσιεύουν και τις τρεις. Δεν περιλαμβάνονται: διαμονή, ενοικίαση αυτοκινήτου, καύσιμα, βινιέτα και διόδια, και ενοικίαση εξοπλισμού για το δεύτερο άτομο.",
+    lgNear: "κάτω από 2,5 ώρες", lgMid: "2,5–4 ώρες", lgFar: "πάνω από 4 ώρες",
+    bhArea: "Χιονοδρομικό", bhDrive: "Οδήγηση", bhPrice: "6 ημέρες, ενήλικας",
+    nbTitle: "Κοντά στο σπίτι: Μπάνσκο και Βόρεια Ελλάδα", nbSub: "6 χιονοδρομικά με αυτοκίνητο από τη Θεσσαλονίκη, χωρίς πτήση. Πατήστε για να ανοίξει.",
+    nbIntro: "Ιδανικά για Σαββατοκύριακο ή για φθηνή προθέρμανση πριν από τις Άλπεις. Όλα είναι πολύ μικρότερα από τα αλπικά παραπάνω: το Μπάνσκο έχει 75 χλμ. πίστες και τα ελληνικά 9–22 χλμ. το καθένα. Οι χρόνοι οδήγησης είναι από το OSRM, από το κέντρο της Θεσσαλονίκης χωρίς κίνηση. Υπολογίστε περίπου 20% παραπάνω στους ορεινούς δρόμους και έχετε μαζί αλυσίδες. Τα ελληνικά χιονοδρομικά πουλάνε ημερήσια εισιτήρια, όχι πολυήμερα πάσα, οπότε το ποσό για 6 ημέρες είναι Δευτέρα–Σάββατο με τιμές καθημερινής συν μία ημέρα Σαββατοκύριακου.",
+    nbFoot: "Χιλιόμετρα πιστών, υψόμετρο, αναβατήρες και βαθμολογίες: skiresort.info, έλεγχος 24 Δεκ 2026. Τιμές: Μπάνσκο και Καϊμακτσαλάν από τους επίσημους τιμοκαταλόγους 2026/27. Βασιλίτσα από τον επίσημο τιμοκατάλογο 2025/26 (του 2026/27 δεν έχει βγει ακόμη). Σέλι, 3-5 Πηγάδια και Ελατοχώρι από το skiresort.info, και μπορεί να είναι της προηγούμενης σεζόν.",
+    nDriveH: "Χρόνοι οδήγησης", nDrive: "Οι διαδρομές και οι χρόνοι προέρχονται από το OSRM (δρομολόγηση OpenStreetMap), χωρίς κίνηση. Ο χρόνος «υπολογίστε» προσθέτει 20% για χειμερινούς δρόμους και μία στάση. Η κίνηση του Σαββάτου, όταν αλλάζουν οι κρατήσεις, στους αυτοκινητόδρομους Inntal, Brenner και Tauern μπορεί να προσθέσει κι άλλο.",
+    nPassH: "Ski pass", nPass: "Τιμές 6 ημερών σε ευρώ για την υψηλή σεζόν 2026/27, που καλύπτει την 1–7 Μαρτίου. <span class=\"status official\">επίσημη</span> σημαίνει τον τιμοκατάλογο του ίδιου του χιονοδρομικού. <span class=\"status\">τρίτη πηγή</span> σημαίνει ιστότοπο σύγκρισης τιμών (κυρίως schneehoehen.de), επειδή το χιονοδρομικό δεν είχε δημοσιεύσει ακόμη. <span class=\"status last\">περσινή</span> σημαίνει 2025/26. Όλες οι τιμές είναι για ενήλικες.",
+    nTollH: "Διόδια", nToll: "Αυστρία: βινιέτα αυτοκινητοδρόμων (ψηφιακή, asfinag.at), συν χωριστά διόδια για τον αυτοκινητόδρομο του Brenner και τη σήραγγα του Arlberg. Ελβετία: ετήσια βινιέτα. Ιταλία και Γαλλία: πληρωμή στους σταθμούς διοδίων. Οι σήραγγες Mont Blanc και Fréjus χρεώνονται χωριστά (περίπου 60 € απλή διαδρομή ή 75 € με επιστροφή, τιμές 2025). Τα ορεινά περάσματα που κλείνουν τον χειμώνα (Petit-Saint-Bernard, Mont-Cenis, Galibier, Staller Sattel και άλλα) αποφεύγονται σε όλες τις διαδρομές. Οι γερμανικοί αυτοκινητόδρομοι είναι δωρεάν. Η γραμμή «μέσω» κάτω από κάθε διαδρομή δείχνει τις χώρες που διασχίζει.",
+    nFlightH: "Πτήσεις", nFlight: "Τιμές Ryanair ανά άτομο, έλεγχος 23 Δεκ 2026 (μετάβαση 25 Φεβ έως 6 Μαρ, επιστροφή 4 έως 15 Μαρ). Για το Μόναχο πετάει η Aegean καθημερινά, με ενδεικτική τιμή (περίπου 150 € με επιστροφή) και χρέωση 50–70 € για τα σκι ανά διαδρομή. Τοπικές ώρες. Το σύνολο του ταξιδιού περιλαμβάνει πτήσεις για δύο, μία θήκη σκι πήγαινε-έλα (45 € ανά διαδρομή online) και δύο ski pass για τις ημέρες που επιλέξατε. Δεν περιλαμβάνονται διαμονή και αυτοκίνητο.",
+    ariaGate: "Αεροδρόμιο άφιξης", ariaOuts: "Ημερομηνία πτήσης μετάβασης", ariaOpts: "Αριθμός ημερών σκι", ariaMap: "Χάρτης των Άλπεων με οδικές διαδρομές", ariaRows: "Χιονοδρομικά", zin: "Μεγέθυνση", zout: "Σμίκρυνση", ariaLang: "Γλώσσα",
+    est: "εκτ.", free: "δωρεάν", twoAdults: "2 ενήλικες", out: "Μετάβαση", back: "Επιστροφή",
+    flTitle: (ap, name) => `SKG – ${ap} με επιστροφή · ${name}`,
+    flNote: (pp, both, n) => `${pp} το άτομο, ${both} για τους δύο. Αυτές είναι οι πτήσεις για την επιλογή ${n} ημερών παραπάνω.`,
+    arrHotel: (arr, eta, name, reach) => `Προσγείωση ${arr}, οπότε θα φτάνατε στο θέρετρο γύρω στις ${eta}. Κοιμηθείτε κοντά στο αεροδρόμιο (${name}) και ανεβείτε το πρωί (εκεί γύρω στις ${reach}).`,
+    arrOk: (arr, eta) => `Προσγείωση ${arr}, στο θέρετρο γύρω στις ${eta}. Δεν χρειάζεται διανυκτέρευση κοντά στο αεροδρόμιο.`,
+    depHotel: (dep, leave, name, date) => `Για την πτήση των ${dep} θα έπρεπε να φύγετε από το θέρετρο στις ${leave}. Κοιμηθείτε κοντά στο αεροδρόμιο (${name}) το προηγούμενο βράδυ (${date}).`,
+    depOk: leave => `Αναχώρηση από το θέρετρο έως τις ${leave}.`, morning: " Προλαβαίνετε και πρωινό σκι.",
+    nbFrom: (dkm, plan) => `από Θεσσαλονίκη, ${dkm} χλμ. Υπολογίστε ${plan}`, nbSix: "ski pass 6 ημερών για 2",
+    pk: (km, lifts, alt, rating) => `<b>${km} χλμ.</b> πίστες · ${lifts} αναβατήρες · ${alt} μ.${rating ? ` · βαθμολογία ${rating}/5 στο skiresort.info` : ""}`,
+    easy: "Εύκολες", inter: "Μέτριες", diff: "Δύσκολες", blue: "Μπλε", greenBlue: "Πράσινες + μπλε", red: "Κόκκινες", black: "Μαύρες",
+    priceSrc: "Πηγή τιμής", read: "Διαβάστε:", official: "Επίσημη σελίδα", statsLink: "Στατιστικά, χάρτης πιστών και αξιολόγηση (skiresort.info)", dirs: "Οδηγίες διαδρομής", videos: "Βίντεο:", videosYt: "Βίντεο (αναζήτηση στο YouTube):",
+    detTitle: (ap, base) => `${ap} – ${base}`,
+    driveK: plan => `οδήγηση, υπολογίστε ${plan}`, via: v => `μέσω ${v}`, tripK: n => `ταξίδι για 2, ${n} ημέρες σκι`,
+    arrival: "Άφιξη", ret: "Επιστροφή", flyOut: "Πτήση μετάβασης", lands: (t, p) => `προσγ. ${t} · ${p}`, weekend: "Σ/Κ", best: "Καλύτερες ημερομηνίες",
+    totalsSub: (name, ap, base, rname) => `${name} (${ap}) – ${base}, ${rname}. Πτήσεις από Θεσσαλονίκη.`,
+    nDays: n => `${n} ημέρες σκι`, notPossible: "Δεν γίνεται", noDates: n => `Καμία πτήση δεν δίνει ${n} ημέρες εδώ`,
+    eachLine: (each, nights, d1, d2) => `${each} το άτομο · ${nights} νύχτες · ${d1} έως ${d2}`,
+    spare: (ski, sp) => ` Οι πτήσεις επιτρέπουν ${ski} ημέρες σκι, άρα έχετε ${sp} ${sp > 1 ? "ελεύθερες ημέρες" : "ελεύθερη ημέρα"} (για ξεκούραση ή για μεγαλύτερο πάσο).`,
+    estimate: "εκτίμηση", barAria: (f, b, p) => `Πτήσεις ${f}, θήκη σκι ${b}, ski pass ${p}`,
+    flFor2: "Πτήσεις για 2", flSmall: (c, o, b) => `${c}. Μετάβαση ${o}, επιστροφή ${b}, ανά άτομο`,
+    bag1: "1 θήκη σκι, πήγαινε-έλα", bagDefault: "45 € ανά πτήση αν την κλείσετε online (50 € αργότερα)",
+    passFor2: n => `Ski pass ${n} ημερών για 2`, passSmall: (v, st) => `${v} ανά ενήλικα, ${st}`,
+    total2: "Σύνολο για 2 ενήλικες", totalSmall: (pp, pd) => `${pp} το άτομο · ${pd} ανά ημέρα σκι`,
+    nightsH: "Διανυκτερεύσεις", firstNight: "πρώτο βράδυ", lastNight: "τελευταίο βράδυ",
+    nightsTxt: (n, r, h, which) => `${n} συνολικά: ${r} στο θέρετρο${h ? `, ${h} κοντά στο αεροδρόμιο (${which.join(" και ")})` : ", χωρίς ξενοδοχείο αεροδρομίου"}.`,
+    skiDaysH: "Ημέρες σκι", skiDaysTxt: (n, d1, d2) => `${n} με το πάσο, ${d1} έως ${d2}.`, gettingH: "Μετάβαση και επιστροφή",
+    fromAp: (name, tm, ap) => `${name}: ${tm} από ${ap}`, loadErr: "Τα δεδομένα των διαδρομών δεν φόρτωσαν. Ανανεώστε τη σελίδα για να ξαναδοκιμάσετε.",
+    st: { official: "επίσημη", thirdparty: "τρίτη πηγή", last: "περσινή", partial: "μερική" },
+    pill: s => ({ official: "επίσημη τιμή πάσου", thirdparty: "τιμή πάσου από τρίτη πηγή", last: "περσινή τιμή πάσου", partial: "μερική τιμή πάσου" })[s]
+  }
+};
+const tx = (k, ...a) => { const v = I18N[LANG][k] ?? I18N.en[k]; return typeof v === "function" ? v(...a) : v; };
+
+// Greek versions of the data text. Anything missing falls back to the English in the data itself.
+const GR = {
+  ap: {
+    FMM: { name: "Μέμινγκεν", region: "Τιρόλο · Arlberg" },
+    VIE: { name: "Βιέννη", region: "Schladming · Σάλτσμπουργκ" },
+    BTS: { name: "Μπρατισλάβα", region: "Φθηνότερο, μεγαλύτερη οδήγηση" },
+    BGY: { name: "Μιλάνο Μπέργκαμο", region: "Ιταλία, Δολομίτες, Mont Blanc" },
+    MUC: { name: "Μόναχο", region: "Aegean απευθείας, Τιρόλο",
+           bagNote: "Η Aegean χρεώνει 50–70 € ανά πτήση για εξοπλισμό σκι (σκι, μπατόν, μπότες, κράνος). Υπολογίζονται 60 €",
+           fareNote: "Ενδεικτική τιμή Aegean: περίπου 150 € με επιστροφή για αρχές Μαρτίου. Η Aegean πετάει καθημερινά, οπότε κάνουν όλες οι ημερομηνίες. Ελέγξτε την πραγματική τιμή πριν κλείσετε." }
+  },
+  res: {
+    selva: { km: "1.200 χλμ. με ένα πάσο", pass: "Επίσημη τιμή 6 ημερών. Οι τιμές 5 και 7 ημερών δεν δημοσιεύονται, οπότε είναι εκτίμηση.", blurb: "12 κοιλάδες με ένα πάσο. Ο γύρος Sella Ronda ενώνει Val Gardena, Alta Badia, Arabba και Val di Fassa." },
+    campiglio: { km: "~150 χλμ. συνδεδεμένα", pass: "Πάσο Superskirama (8 περιοχές, μαζί και το Tonale). Υψηλή σεζόν 20 Δεκ–14 Μαρ.", blurb: "Δολομίτες της Brenta. Συνδέονται με αναβατήρες από το Campiglio στο Pinzolo και στο Folgarida–Marilleva." },
+    tonale: { km: "~100 χλμ. συνδεδεμένα", pass: "Τιμή 2025/26 (OnTheSnow). Η τιμή 2026/27 υπάρχει μόνο στον online υπολογισμό τιμών. Ισχύει και το πάσο Superskirama (452 € για 6 ημέρες).", blurb: "Ψηλά (1.880 μ.) και με σίγουρο χιόνι, με παγετώνα. Το πιο κοντινό μεγάλο χιονοδρομικό στο Μπέργκαμο." },
+    cervinia: { km: "~360 χλμ. μαζί με Zermatt", pass: "Πάσο ιταλικής πλευράς (schneehoehen.de, ίδια τιμή με το Money.it). Μαζί με Zermatt: 464,50 € για 6 ημέρες.", blurb: "Πολύ ψηλά, με μεγάλες και ήπιες κόκκινες. Περνάτε με τα σκι τα σύνορα προς το Zermatt." },
+    monterosa: { km: "~180 χλμ. συνδεδεμένα", pass: "Περίπου 284 € για 6 ημέρες (Freeride.com, Νοέ 2026). Δυναμική τιμολόγηση, οπότε η τιμή αλλάζει ανά ημερομηνία.", blurb: "Τρεις κοιλάδες συνδεδεμένες πάνω από τις κορυφογραμμές. Πιο ήσυχο από το Cervinia." },
+    vialattea: { km: "~400 χλμ. συνδεδεμένα", pass: "Δημοσιεύεται μόνο η τιμή 5 ημερών (270,50 €, Altroconsumo). Οι 6 και 7 ημέρες είναι εκτίμηση με βάση αυτήν.", blurb: "Τεράστιο δίκτυο Ιταλίας–Γαλλίας δυτικά του Τορίνο." },
+    arlberg: { km: "~300 χλμ. συνδεδεμένα", pass: "schneehoehen.de, υψηλή σεζόν 2026/27. Ο επίσημος τιμοκατάλογος δεν είχε βγει ακόμη.", blurb: "Το μεγαλύτερο συνδεδεμένο χιονοδρομικό της Αυστρίας. Ο κλασικός γύρος του Arlberg μέσω Lech και Zürs." },
+    ischgl: { km: "~240 χλμ. συνδεδεμένα", pass: "Πάσο Silvretta, υψηλή σεζόν 2026/27 (schneehoehen.de). Η περσινή επίσημη τιμή ήταν 425 €.", blurb: "Ψηλά, ανοιχτά και με σίγουρο χιόνι. Περνάτε με τα σκι στο αφορολόγητο Samnaun (Ελβετία)." },
+    serfaus: { km: "~210 χλμ. συνδεδεμένα", pass: "Τιμή με την τοπική κάρτα επισκέπτη, που σας δίνει το κατάλυμα (schneehoehen.de, 2026/27).", blurb: "Φτιαγμένο για οικογένειες, με μεγάλο πρόγραμμα για παιδιά. Ηλιόλουστο οροπέδιο." },
+    skiwelt: { km: "~280 χλμ. συνδεδεμένα", pass: "Premium σεζόν 19.12.26–12.03.27 (schneehoehen.de).", blurb: "Το μεγαλύτερο συνδεδεμένο χιονοδρομικό της Αυστρίας σε αριθμό αναβατήρων. Χαμηλότερο υψόμετρο, οπότε ελέγξτε το χιόνι." },
+    kitz: { km: "~190 χλμ. συνδεδεμένα", pass: "Premium σεζόν 20.12.26–13.03.27 (schneehoehen.de). Η SuperSkiCard (KitzSki, SkiWelt, Saalbach και άλλα 20) κοστίζει 449 € για 6 ημέρες.", blurb: "Διάσημη πόλη και η Streif. Συνδέεται με αναβατήρα με το SkiWelt." },
+    saalbach: { km: "~270 χλμ. συνδεδεμένα", pass: "Ski ALPIN CARD (καλύπτει και Zell am See–Kaprun και τον παγετώνα Kitzsteinhorn).", blurb: "Πραγματικός κύκλος γύρω από την κοιλάδα, σαν μικρό Sella Ronda." },
+    zillertal: { km: "~150 χλμ. συνδεδεμένα", pass: "Zillertal Superskipass, που καλύπτει όλη την κοιλάδα. Η Arena δεν έχει δικό της πολυήμερο πάσο.", blurb: "Ενώνει δύο κοιλάδες και δύο ομόσπονδα κρατίδια (Τιρόλο και Σάλτσμπουργκ)." },
+    schladming: { km: "~120 χλμ. συνδεδεμένα, 760 χλμ. με το πάσο", pass: "Πάσο Ski amadé, ισχύει 19.12.26–26.03.27. Με νωρίς online κράτηση είναι φθηνότερο (6 ημέρες από 367,50 €).", blurb: "Τέσσερα συνδεδεμένα βουνά πάνω από την πόλη. Το πάσο καλύπτει και τα 25 χιονοδρομικά του Ski amadé." },
+    flachau: { km: "~210 χλμ. συνδεδεμένα, 760 χλμ. με το πάσο", pass: "Ίδιο πάσο Ski amadé με το Schladming, οπότε μπορείτε να κάνετε σκι και στα δύο.", blurb: "Μεγάλες, φαρδιές πίστες για χαλαρό σκι, συνδεδεμένες σε τρία χωριά. Καλή βάση για οικογένειες." },
+    chamonix: { km: "4 περιοχές, σύνδεση με λεωφορείο", pass: "Le Pass, τιμή ταμείου. Online είναι φθηνότερο. Στην πηγή η γραμμή των 7 ημερών μοιάζει να έχει μπερδευτεί με τη στήλη των παιδιών, οπότε χρησιμοποιείται το 387,50 €. Το Mont Blanc Unlimited (προσθέτει Courmayeur, Megève-Saint-Gervais και Aiguille du Midi) κοστίζει 499 € για 6 ημέρες.", blurb: "Ψηλά και απότομα: Grands Montets, Brévent και Vallée Blanche. Οι περιοχές είναι χωριστές, με λεωφορείο ή αυτοκίνητο ανάμεσά τους, οπότε δεν είναι κύκλος με τα σκι όπως το Sella Ronda." },
+    evasion: { km: "~445 χλμ. με ένα πάσο", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή (τιμή ταμείου).", blurb: "Ήπιες πίστες μέσα στο δάσος με θέα στο Mont Blanc. Megève, Saint-Gervais και Saint-Nicolas συνδέονται με αναβατήρες, τα Les Contamines με λεωφορείο. Πολύ καλή αξία για το μέγεθός του, αλλά σχετικά χαμηλά (1.100–2.350 μ.)." },
+    grandmassif: { km: "~265 χλμ. συνδεδεμένα", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή.", blurb: "Ένα από τα μεγαλύτερα συνδεδεμένα χιονοδρομικά της Γαλλίας. Το Flaine κρατάει καλά το χιόνι και η μεγάλη πίστα Cascades κατεβαίνει μέχρι το Sixt." },
+    sanbernardo: { km: "~160 χλμ. συνδεδεμένα, δύο χώρες", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή. Το περιφερειακό πάσο της Κοιλάδας της Αόστα (6 ημέρες 406 €) προσθέτει Courmayeur, Cervinia και Monterosa.", blurb: "Κάνετε σκι από την Ιταλία στη Γαλλία πάνω από το Petit-Saint-Bernard. Ήσυχο και φθηνό, και η πιο εύκολη πρόσβαση σε γαλλικές πίστες από το Μπέργκαμο: χωρίς σήραγγα, με αυτοκινητόδρομο σχεδόν όλη τη διαδρομή." },
+    paradiski: { km: "~425 χλμ. συνδεδεμένα", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή. Η τιμή 7 ημερών δεν αναφέρεται, οπότε είναι εκτίμηση.", blurb: "Από τα μεγαλύτερα συνδεδεμένα χιονοδρομικά στον κόσμο, που ενώνονται με το τελεφερίκ Vanoise Express. Ένα funicular ανεβαίνει από το Bourg-Saint-Maurice στο Les Arcs. Από την Ιταλία πηγαίνετε γύρω, μέσω της σήραγγας Fréjus, γιατί ο δρόμος του Petit-Saint-Bernard είναι κλειστός τον χειμώνα." },
+    sybelles: { km: "~310 χλμ. συνδεδεμένα", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή. Από τα φθηνότερα μεγάλα πάσα στις Άλπεις.", blurb: "Το τέταρτο μεγαλύτερο συνδεδεμένο χιονοδρομικό της Γαλλίας, σε κλάσμα της τιμής της Tarentaise. Χωριά φτιαγμένα για σκι, οικογενειακού τύπου, στην κοιλάδα Maurienne, μέσω της σήραγγας Fréjus από την Ιταλία." },
+    alpedhuez: { km: "~250 χλμ. συνδεδεμένα", pass: "Τιμή υψηλής σεζόν από τρίτη πηγή.", blurb: "Ηλιόλουστο και ψηλό, έως 3.330 μ. στο Pic Blanc, με τη μαύρη Sarenne των 16 χλμ. Από την Ιταλία μέσω του περάσματος Montgenèvre (ανοιχτό όλο τον χειμώνα) ή της σήραγγας Fréjus." }
+  },
+  stats: {
+    selva: "Μόνο Val Gardena. Το πάσο Dolomiti Superski καλύπτει 1.200 χλμ. και ο γύρος Sella Ronda είναι περίπου 40 χλμ.",
+    cervinia: "Περιλαμβάνει την πλευρά του Zermatt.",
+    evasion: "Megève και Saint-Gervais (συνδέονται με αναβατήρα). Το πάσο Evasion καλύπτει επίσης Les Contamines και Combloux.",
+    vialattea: "Περιλαμβάνει την πλευρά του Montgenèvre στη Γαλλία.",
+    chamonix: "Brévent-Flégère συν Grands Montets. Τα Balme και Les Houches είναι επιπλέον, και οι περιοχές συνδέονται με λεωφορείο, όχι με πίστα. Η Vallée Blanche (20 χλμ., εκτός πίστας με οδηγό) δεν μετράει.",
+    paradiski: "Les Arcs/Peisey-Vallandry συν La Plagne, ενωμένα με το Vanoise Express."
+  },
+  near: {
+    bansko: { name: "Μπάνσκο", local: "Bansko · Банско", where: "Πίριν, Βουλγαρία",
+      price: "Επίσημος τιμοκατάλογος 2026/27: 62 € η ημέρα, 299 € για 5 ημέρες, 341 € για 6 ημέρες. Με φοιτητική ταυτότητα: 56 € η ημέρα, 303 € για 6 ημέρες. Τιμές από 21 Δεκ 2026.",
+      blurb: "Το μεγαλύτερο χιονοδρομικό της Βουλγαρίας. Γόνδολα 8 θέσεων ανεβαίνει από την πόλη στη Banderishka Polyana, και ένας μακρύς, εύκολος δρόμος-πίστα σας φέρνει πίσω κάτω. Η Tomba είναι η μαύρη πίστα του Παγκοσμίου Κυπέλλου. Περιμένετε ουρές στη γόνδολα στις 08:30 και τα Σαββατοκύριακα. Η Βουλγαρία είναι στη Σένγκεν και έχει ευρώ από τον Ιανουάριο του 2026, οπότε τα σύνορα Προμαχώνα–Κούλατα περνιούνται γρήγορα." },
+    kaimaktsalan: { name: "Βόρας – Καϊμακτσαλάν", local: "Voras – Kaimaktsalan", where: "Βόρας, Πέλλα (στα σύνορα με τη Βόρεια Μακεδονία)",
+      price: "Επίσημος τιμοκατάλογος 2026/27: 22 € η ημέρα Σαββατοκύριακα και αργίες, 18 € τις καθημερινές. Εισιτήριο 5 επισκέψεων 100 €. Μαθητές 6–18 ετών: 18 € ή 14 €.",
+      blurb: "Το ψηλότερο χιονοδρομικό της Ελλάδας: ο πάνω σταθμός είναι στα 2.480 μ., οπότε έχει το πιο σίγουρο χιόνι και τη μεγαλύτερη σεζόν στον Βορρά. Φαρδιές, ανοιχτές πίστες πάνω από τα δέντρα με μεγάλη θέα, αλλά εκτεθειμένο όταν φυσάει. Η τελευταία ανάβαση των 18 χλμ. από τον Άγιο Αθανάσιο θέλει αλυσίδες μετά από χιονόπτωση." },
+    pigadia: { name: "3-5 Πηγάδια", local: "3-5 Pigadia", where: "Βέρμιο, πάνω από τη Νάουσα",
+      price: "Περίπου 20 € η ημέρα για ενήλικες και 15 € για νέους (skiresort.info, μπορεί να είναι τιμή της προηγούμενης σεζόν).",
+      blurb: "Μικρό, αλλά γνωστό για το πιο απαιτητικό σκι στη Βόρεια Ελλάδα, με μαύρες πίστες που φιλοξενούν αγώνες. Ο ψηλότερος αναβατήρας φτάνει τα 2.005 μ., ο ψηλότερος στο Βέρμιο." },
+    seli: { name: "Σέλι", local: "Seli", where: "Βέρμιο, πάνω από τη Βέροια",
+      price: "Περίπου 17 € η ημέρα (skiresort.info, μπορεί να είναι τιμή της προηγούμενης σεζόν). Μισή τιμή στους συρόμενους αναβατήρες μετά τις 13:00.",
+      blurb: "Το παλαιότερο χιονοδρομικό κέντρο της Ελλάδας και το πιο κοντινό ουσιαστικό στη Θεσσαλονίκη. Πολλοί αναβατήρες και ήπιες, ανοιχτές πίστες. Καλό για ζέσταμα, αλλά με λίγες προκλήσεις για δυνατό σκιέρ." },
+    elatochori: { name: "Ελατοχώρι", local: "Elatochori", where: "Πιέρια, πάνω από την Κατερίνη",
+      price: "Περίπου 15 € η ημέρα για ενήλικες και 12 € για νέους (skiresort.info, μπορεί να είναι τιμή της προηγούμενης σεζόν).",
+      blurb: "Μικρή οικογενειακή περιοχή μέσα σε ελατοδάσος, με θέα στον Όλυμπο και τη θάλασσα. Κυρίως εύκολες πίστες, και εύκολη διαδρομή από τον αυτοκινητόδρομο μέσω Κατερίνης." },
+    vasilitsa: { name: "Βασιλίτσα", local: "Vasilitsa", where: "Πίνδος, Γρεβενά",
+      price: "Επίσημος τιμοκατάλογος 2025/26: 17 € Σαββατοκύριακα και αργίες, 15 € τις καθημερινές. Φοιτητές έως 25 ετών: 13 € ή 10 €. Ο τιμοκατάλογος 2026/27 δεν έχει βγει ακόμη.",
+      blurb: "Το μεγαλύτερο από τα ελληνικά εδώ, με πίστες μέσα σε δάσος μαύρης πεύκης, οπότε κάνετε καλό σκι και με κακή ορατότητα. Το skiresort.info το θεωρεί την καλύτερη σχέση τιμής-αξίας στην Ελλάδα. Είναι απομακρυσμένο, μετά τα Γρεβενά από την Εγνατία και μετά ορεινός δρόμος, οπότε ταιριάζει περισσότερο για διανυκτέρευση παρά για ημερήσια εκδρομή." }
+  },
+  place: { AUSTRIA: "ΑΥΣΤΡΙΑ", ITALY: "ΙΤΑΛΙΑ", GERMANY: "ΓΕΡΜΑΝΙΑ", SWITZERLAND: "ΕΛΒΕΤΙΑ", SLOVENIA: "ΣΛΟΒΕΝΙΑ", FRANCE: "ΓΑΛΛΙΑ",
+    Munich: "Μόναχο", Innsbruck: "Ίνσμπρουκ", Salzburg: "Σάλτσμπουργκ", Milan: "Μιλάνο", Verona: "Βερόνα", Bolzano: "Μπολτσάνο", Zurich: "Ζυρίχη", Turin: "Τορίνο",
+    Venice: "Βενετία", Graz: "Γκρατς", Ljubljana: "Λιουμπλιάνα", Vienna: "Βιέννη", Geneva: "Γενεύη", Aosta: "Αόστα", Grenoble: "Γκρενόμπλ" },
+  country: { DE: "Γερμανία", AT: "Αυστρία", IT: "Ιταλία", CH: "Ελβετία", LI: "Λιχτενστάιν", SK: "Σλοβακία", SI: "Σλοβενία", FR: "Γαλλία" }
+};
+const tr = (grp, id, f, fb) => (EL() && (f ? GR[grp]?.[id]?.[f] : GR[grp]?.[id])) || fb;
+const apName = code => tr("ap", code, "name", AIRPORTS[code].name);
+const place = s => tr("place", s, null, s);
+const estTag = () => `<span class="est">${tx("est")}</span>`;
+const num = v => EL() ? String(v).replace(".", ",") : String(v);
+const big = v => Math.round(v).toLocaleString(EL() ? "el-GR" : "en");
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = tx("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = tx(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", tx(el.dataset.i18nAria)));
+  document.querySelectorAll("#langsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
+}
+function setLang(l) {
+  LANG = l; try { localStorage.setItem("skilang", l); } catch (e) {}
+  applyLang(); renderNearby();
+  if (ROUTES) { layout(); update(false); }
+}
+
 const AIRPORTS = {
   FMM: { name: "Memmingen", lat: 47.9881, lon: 10.2375, region: "Tyrol · Arlberg" },
   VIE: { name: "Vienna", lat: 48.1103, lon: 16.5697, region: "Schladming · Salzburg" },
@@ -454,16 +652,19 @@ let state = { ap: "FMM", rid: "arlberg", days: 6, out: "any" };
 try { const s = JSON.parse(localStorage.getItem("skiweek") || "{}"); if (AIRPORTS[s.ap]) state.ap = s.ap; if (RESORTS.some(r => r.id === s.rid)) state.rid = s.rid; if ([5, 6, 7].includes(s.days)) state.days = s.days; if (typeof s.out === "string") state.out = s.out; } catch (e) {}
 const save = () => { try { localStorage.setItem("skiweek", JSON.stringify(state)); } catch (e) {} };
 
-const fmtH = m => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")}`;
-const eur = v => v == null ? "—" : v === 0 ? "free" : "€" + (Number.isInteger(v) ? v : v.toFixed(2));
+const fmtH = m => { const h = Math.floor(m / 60), mm = String(Math.round(m % 60)).padStart(2, "0"); return EL() ? `${h}:${mm} ώ.` : `${h} h ${mm}`; };
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+const eur = v => v == null ? "—" : v === 0 ? tx("free") : EL() ? num(Number.isInteger(v) ? v : v.toFixed(2)) + " €" : "€" + (Number.isInteger(v) ? v : v.toFixed(2));
 const band = m => m < 150 ? "var(--near)" : m <= 240 ? "var(--mid)" : "var(--far)";
 const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const clock = m => { m = ((Math.round(m / 5) * 5) % 1440 + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
-const DAY = 864e5, WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAY = 864e5;
+const WDS = { en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], el: ["Κυρ", "Δευ", "Τρι", "Τετ", "Πεμ", "Παρ", "Σαβ"] };
+const MOS = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], el: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"] };
 const dnum = iso => Date.parse(iso + "T00:00:00Z") / DAY;
-const dfmt = n => { const d = new Date(n * DAY); return `${WD[d.getUTCDay()]} ${d.getUTCDate()} ${MO[d.getUTCMonth()]}`; };
-const e0 = v => "€" + Math.round(v).toLocaleString("en");
-const e2 = v => "€" + v.toFixed(2);
+const dfmt = n => { const d = new Date(n * DAY); return `${WDS[LANG][d.getUTCDay()]} ${d.getUTCDate()} ${MOS[LANG][d.getUTCMonth()]}`; };
+const e0 = v => EL() ? big(v) + " €" : "€" + big(v);
+const e2 = v => EL() ? v.toFixed(2).replace(".", ",") + " €" : "€" + v.toFixed(2);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 let ROUTES = null, BORDERS = null;
@@ -480,7 +681,7 @@ function renderGate() {
   for (const [code, a] of Object.entries(AIRPORTS)) {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-pressed", code === state.ap);
-    b.innerHTML = `${code} <small>${esc(a.region)}</small>`;
+    b.innerHTML = `${code} <small>${esc(tr("ap", code, "region", a.region))}</small>`;
     b.onclick = () => { state.ap = code; save(); update(true); };
     g.appendChild(b);
   }
@@ -492,10 +693,10 @@ function renderFlight() {
   if (!o) { el.innerHTML = ""; return; }
   const t = o.t, per = t.o.eur + t.b.eur;
   el.innerHTML = `
-    <div class="t">SKG to ${state.ap} and back · ${esc(AIRPORTS[state.ap].name)}</div>
-    <div class="fl"><span>Out</span><span>${dfmt(t.od)}, ${t.o.dep} – ${t.o.arr}</span><span>${e2(t.o.eur)}</span></div>
-    <div class="fl"><span>Back</span><span>${dfmt(t.bd)}, ${t.b.dep} – ${t.b.arr}</span><span>${e2(t.b.eur)}</span></div>
-    <div class="note">${esc(carrierOf(state.ap))}. ${e2(per)} per person, ${e2(per * 2)} for you both. These are the flights for the ${o.n}-day option above.${AIRPORTS[state.ap].fareNote ? " " + esc(AIRPORTS[state.ap].fareNote) : ""}</div>`;
+    <div class="t">${tx("flTitle", state.ap, esc(apName(state.ap)))}</div>
+    <div class="fl"><span>${tx("out")}</span><span>${dfmt(t.od)}, ${t.o.dep} – ${t.o.arr}</span><span>${e2(t.o.eur)}</span></div>
+    <div class="fl"><span>${tx("back")}</span><span>${dfmt(t.bd)}, ${t.b.dep} – ${t.b.arr}</span><span>${e2(t.b.eur)}</span></div>
+    <div class="note">${esc(carrierOf(state.ap))}. ${tx("flNote", e2(per), e2(per * 2), o.n)}${AIRPORTS[state.ap].fareNote ? " " + esc(tr("ap", state.ap, "fareNote", AIRPORTS[state.ap].fareNote)) : ""}</div>`;
 }
 
 function sortedResorts() {
@@ -508,9 +709,9 @@ function renderRows() {
     const d = document.createElement("div");
     d.className = "row"; d.tabIndex = 0; d.setAttribute("role", "option"); d.setAttribute("aria-selected", r.id === state.rid);
     d.innerHTML = `
-      <div class="n"><b><span class="cc">${r.cc}</span>${esc(r.name)}${r.fav ? '<span class="fav">last year</span>' : ""}</b><span>${esc(r.base)} · ${esc(r.km)}</span></div>
-      <div class="d"><b><i style="background:${band(rt.min)}"></i>${fmtH(rt.min).replace(" h ", ":")}</b></div>
-      <div class="p"><b>${eur(price(r, 6).v)}${price(r, 6).est ? '<span class="est">est.</span>' : ""}</b><span>2 adults ${eur(price(r, 6).v * 2)}</span></div>`;
+      <div class="n"><b><span class="cc">${r.cc}</span>${esc(r.name)}</b><span>${esc(r.base)} · ${esc(tr("res", r.id, "km", r.km))}</span></div>
+      <div class="d"><b><i style="background:${band(rt.min)}"></i>${hm(rt.min)}</b></div>
+      <div class="p"><b>${eur(price(r, 6).v)}${price(r, 6).est ? estTag() : ""}</b><span>${tx("twoAdults")} ${eur(price(r, 6).v * 2)}</span></div>`;
     d.onclick = () => select(r.id);
     d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(r.id); } };
     box.appendChild(d);
@@ -569,13 +770,13 @@ function currentOption() {
 }
 
 function legs(o) {
-  const t = o.t, name = AIRPORTS[state.ap].name;
+  const t = o.t, name = apName(state.ap);
   const arr = t.hotelIn
-    ? { cls: "warn", txt: `Land ${t.o.arr}, which would put you at the resort around ${clock(t.eta)}. Sleep near ${name} and drive up in the morning (there by about ${clock(t.reach)}).` }
-    : { cls: "ok", txt: `Land ${t.o.arr}, at the resort around ${clock(t.eta)}. No airport night needed.` };
+    ? { cls: "warn", txt: tx("arrHotel", t.o.arr, clock(t.eta), name, clock(t.reach)) }
+    : { cls: "ok", txt: tx("arrOk", t.o.arr, clock(t.eta)) };
   const dep = t.hotelOut
-    ? { cls: "warn", txt: `For the ${t.b.dep} flight you'd leave the resort at ${clock(t.leave)}. Sleep near ${name} the night before (${dfmt(t.bd - 1)}).` }
-    : { cls: "ok", txt: `Leave the resort by ${clock(t.leave)}.${t.leave >= 13 * 60 ? " Time for a morning ski first." : ""}` };
+    ? { cls: "warn", txt: tx("depHotel", t.b.dep, clock(t.leave), name, dfmt(t.bd - 1)) }
+    : { cls: "ok", txt: tx("depOk", clock(t.leave)) + (t.leave >= 13 * 60 ? tx("morning") : "") };
   return { arr, dep };
 }
 
@@ -596,7 +797,7 @@ const NEARBY = [
   { id: "pigadia", name: "3-5 Pigadia", local: "3-5 Πηγάδια", cc: "GR", where: "Vermio, above Naoussa", drive: 103, dkm: 110,
     km: 9, e: 4, i: 3, d: 2, alt: [1420, 2005], lifts: 6, rating: 2.6, lat: 40.6396, lon: 21.9678,
     price: "About €20 a day for adults and €15 for youths (skiresort.info; may be last season's price).", six: 120,
-    blurb: "Small, but known for the steepest skiing in northern Greece, with black runs used for races. The top lift reaches 2,005 m, the highest point on Vermio.",
+    blurb: "Small, but known for the steepest skiing in northern Greece, with black runs used for races. The top lift reaches 2,005 m, the highest on Vermio.",
     site: "https://www.3-5pigadia.gr/", sri: "https://www.skiresort.info/ski-resort/3-5-pigadia-naousa/", price_src: "https://www.skiresort.info/ski-resort/3-5-pigadia-naousa/",
     yt: ["3-5 Pigadia ski", "3-5 Πηγάδια σκι"] },
   { id: "seli", name: "Seli", local: "Σέλι", cc: "GR", where: "Vermio, above Veria", drive: 79, dkm: 97,
@@ -622,108 +823,111 @@ const NEARBY = [
 function renderNearby() {
   const yt = q => `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(q)}</a>`;
   const ln = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  const seg = (c, km, l) => km ? `<span class="${c}" style="flex:${km}" title="${l}: ${km} km"></span>` : "";
   document.getElementById("nb-grid").innerHTML = NEARBY.map(s => {
-    const pc = x => Math.round(100 * x / s.km);
+    const g = f => tr("near", s.id, f, s[f]);
     const dir = `https://www.google.com/maps/dir/?api=1&origin=Thessaloniki&destination=${s.lat},${s.lon}&travelmode=driving`;
     return `<article class="nb-card">
-      <h3><span class="cc">${s.cc}</span>${esc(s.name)} <span class="nb-loc">${esc(s.local)}</span></h3>
-      <div class="nb-where">${esc(s.where)}</div>
-      <div class="nb-k"><div><b>${fmtH(s.drive)}</b> <span>from Thessaloniki, ${s.dkm} km; plan ${fmtH(s.drive * 1.2)}</span></div><div><b>≈ ${e0(s.six * 2)}</b> <span>6 days of lift passes for 2</span></div></div>
-      <div class="pistes">
-        <div class="pk"><b>${s.km} km</b> of pistes · ${s.lifts} lifts · ${s.alt[0].toLocaleString("en")}–${s.alt[1].toLocaleString("en")} m · rated ${s.rating}/5 by skiresort.info</div>
-        <div class="pbar">${seg("pe", s.e, "Easy")}${seg("pi", s.i, "Intermediate")}${seg("pd", s.d, "Difficult")}</div>
-        <div class="plg"><span><i class="pe"></i>Blue ${s.e} km · ${pc(s.e)}%</span><span><i class="pi"></i>Red ${s.i} km · ${pc(s.i)}%</span><span><i class="pd"></i>Black ${s.d} km · ${pc(s.d)}%</span></div>
-      </div>
-      <p>${esc(s.blurb)}</p>
-      <p class="nb-price">${esc(s.price)} ${ln("Price source", s.price_src)}</p>
-      <div class="plinks"><span>Read:</span> ${ln("Official site", s.site)} · ${ln("skiresort.info", s.sri)} · ${ln("Directions", dir)}</div>
-      <div class="plinks"><span>Videos:</span> ${s.yt.map(yt).join(" · ")}</div>
+      <h3><span class="cc">${s.cc}</span>${esc(g("name"))} <span class="nb-loc">${esc(g("local"))}</span></h3>
+      <div class="nb-where">${esc(g("where"))}</div>
+      <div class="nb-k"><div><b>${fmtH(s.drive)}</b> <span>${tx("nbFrom", s.dkm, fmtH(s.drive * 1.2))}</span></div><div><b>≈ ${e0(s.six * 2)}</b> <span>${tx("nbSix")}</span></div></div>
+      <div class="pistes">${pisteCore(s, false)}</div>
+      <p>${esc(g("blurb"))}</p>
+      <p class="nb-price">${esc(g("price"))} ${ln(tx("priceSrc"), s.price_src)}</p>
+      <div class="plinks"><span>${tx("read")}</span> ${ln(tx("official"), s.site)} · ${ln("skiresort.info", s.sri)} · ${ln(tx("dirs"), dir)}</div>
+      <div class="plinks"><span>${tx("videos")}</span> ${s.yt.map(yt).join(" · ")}</div>
     </article>`;
   }).join("");
 }
 
+// Km, lifts, altitude and the blue/red/black bar, shared by the Alpine detail panel and the close-to-home cards.
+function pisteCore(s, fr) {
+  const pc = x => Math.round(100 * x / s.km), u = EL() ? "χλμ." : "km";
+  const seg = (c, km, l) => km ? `<span class="${c}" style="flex:${km}" title="${l}: ${num(km)} ${u}"></span>` : "";
+  return `<div class="pk">${tx("pk", num(s.km), s.lifts, `${big(s.alt[0])}–${big(s.alt[1])}`, s.rating ? num(s.rating) : null)}</div>
+    <div class="pbar">${seg("pe", s.e, tx("easy"))}${seg("pi", s.i, tx("inter"))}${seg("pd", s.d, tx("diff"))}</div>
+    <div class="plg"><span><i class="pe"></i>${tx(fr ? "greenBlue" : "blue")} ${num(s.e)} ${u} · ${pc(s.e)}%</span><span><i class="pi"></i>${tx("red")} ${num(s.i)} ${u} · ${pc(s.i)}%</span><span><i class="pd"></i>${tx("black")} ${num(s.d)} ${u} · ${pc(s.d)}%</span></div>`;
+}
+
 function pisteHTML(r) {
   const s = STATS[r.id]; if (!s) return "";
-  const pc = x => Math.round(100 * x / s.km), fr = r.cc === "FR";
   const yt = q => `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(q)}</a>`;
   const ln = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  const seg = (c, km, l) => km ? `<span class="${c}" style="flex:${km}" title="${l}: ${km} km"></span>` : "";
+  const note = tr("stats", r.id, null, s.note);
   return `<div class="pistes">
-    <div class="pk"><b>${s.km} km</b> of pistes · ${s.lifts} lifts · ${s.alt[0].toLocaleString("en")}–${s.alt[1].toLocaleString("en")} m${s.rating ? ` · rated ${s.rating}/5 by skiresort.info` : ""}</div>
-    <div class="pbar">${seg("pe", s.e, "Easy")}${seg("pi", s.i, "Intermediate")}${seg("pd", s.d, "Difficult")}</div>
-    <div class="plg"><span><i class="pe"></i>${fr ? "Green + blue" : "Blue"} ${s.e} km · ${pc(s.e)}%</span><span><i class="pi"></i>Red ${s.i} km · ${pc(s.i)}%</span><span><i class="pd"></i>Black ${s.d} km · ${pc(s.d)}%</span></div>
-    ${s.note ? `<div class="pn">${esc(s.note)}</div>` : ""}
-    <div class="plinks"><span>Read:</span> ${ln("Official site", s.site)} · ${s.sri.map(([t, u]) => ln(s.sri.length > 1 ? t + " (skiresort.info)" : "Stats, piste map and test report (skiresort.info)", u)).join(" · ")}</div>
-    <div class="plinks"><span>Videos (YouTube search):</span> ${s.yt.map(yt).join(" · ")}</div>
+    ${pisteCore(s, r.cc === "FR")}
+    ${note ? `<div class="pn">${esc(note)}</div>` : ""}
+    <div class="plinks"><span>${tx("read")}</span> ${ln(tx("official"), s.site)} · ${s.sri.map(([t, u]) => ln(s.sri.length > 1 ? t + " (skiresort.info)" : tx("statsLink"), u)).join(" · ")}</div>
+    <div class="plinks"><span>${tx("videosYt")}</span> ${s.yt.map(yt).join(" · ")}</div>
   </div>`;
 }
 
 function renderDetail() {
   const r = cur(), a = AIRPORTS[state.ap], rt = ROUTES[`${state.ap}-${r.id}`], o = currentOption();
-  const via = rt.via.filter((c, i, arr) => arr.indexOf(c) === i).map(c => CNAME[c] || c).join(", ");
+  const via = rt.via.filter((c, i, arr) => arr.indexOf(c) === i).map(c => tr("country", c, null, CNAME[c] || c)).join(", ");
   const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lon}&destination=${r.lat},${r.lon}&travelmode=driving`;
   const l = legs(o);
   document.getElementById("detail").innerHTML = `
-    <h2>${state.ap} to ${esc(r.base)} <span class="status ${r.status}">${STATUS[r.status]} pass price</span></h2>
+    <h2>${tx("detTitle", state.ap, esc(r.base))} <span class="status ${r.status}">${tx("pill", r.status)}</span></h2>
     <div class="k">
-      <div><b>${fmtH(rt.min)}</b> <span>drive, plan for ${fmtH(rt.min * 1.2)}</span></div>
-      <div><b>${rt.km} km</b> <span>via ${esc(via)}</span></div>
-      <div><b>${e0(o.total)}</b> <span>trip for 2, ${o.n} ski days</span></div>
+      <div><b>${fmtH(rt.min)}</b> <span>${tx("driveK", fmtH(rt.min * 1.2))}</span></div>
+      <div><b>${big(rt.km)} ${EL() ? "χλμ." : "km"}</b> <span>${tx("via", esc(via))}</span></div>
+      <div><b>${e0(o.total)}</b> <span>${tx("tripK", o.n)}</span></div>
     </div>
     <div class="timing">
-      <div class="leg ${l.arr.cls}"><strong>Arrival · ${dfmt(o.t.od)}</strong>${l.arr.txt}</div>
-      <div class="leg ${l.dep.cls}"><strong>Return · ${dfmt(o.t.bd)} ${o.t.b.dep}</strong>${l.dep.txt}</div>
+      <div class="leg ${l.arr.cls}"><strong>${tx("arrival")} · ${dfmt(o.t.od)}</strong>${l.arr.txt}</div>
+      <div class="leg ${l.dep.cls}"><strong>${tx("ret")} · ${dfmt(o.t.bd)} ${o.t.b.dep}</strong>${l.dep.txt}</div>
     </div>
     ${pisteHTML(r)}
-    <div style="font-size:.84rem;color:var(--muted)">${esc(r.blurb)} ${esc(r.pass)} <a href="${r.src}" target="_blank" rel="noopener">Price source</a> · <a href="${gmaps}" target="_blank" rel="noopener">Directions</a></div>`;
+    <div style="font-size:.84rem;color:var(--muted)">${esc(tr("res", r.id, "blurb", r.blurb))} ${esc(tr("res", r.id, "pass", r.pass))} <a href="${r.src}" target="_blank" rel="noopener">${tx("priceSrc")}</a> · <a href="${gmaps}" target="_blank" rel="noopener">${tx("dirs")}</a></div>`;
 }
 
 function renderTotals() {
-  const r = cur(), a = AIRPORTS[state.ap], sel = currentOption(), opts = options(state.ap, r, state.out);
-  const ob = document.getElementById("outs"); ob.innerHTML = '<span class="outl">Fly out</span>';
+  const r = cur(), sel = currentOption(), opts = options(state.ap, r, state.out);
+  const ob = document.getElementById("outs"); ob.innerHTML = `<span class="outl">${tx("flyOut")}</span>`;
   for (const d of ["any", ...FLIGHTS[state.ap].out.map(f => f[0])]) {
     const f = FLIGHTS[state.ap].out.find(x => x[0] === d), c = document.createElement("button");
     const wd = f ? new Date(dnum(d) * DAY).getUTCDay() : -1;
     c.type = "button"; c.className = "outc"; c.setAttribute("aria-pressed", d === state.out);
-    c.innerHTML = f ? `${dfmt(dnum(d))} <small>lands ${f[2]} · ${e2(f[3])}</small>${wd === 0 || wd === 6 ? '<span class="wk">weekend</span>' : ""}` : "Best dates";
+    c.innerHTML = f ? `${dfmt(dnum(d))} <small>${tx("lands", f[2], e2(f[3]))}</small>${wd === 0 || wd === 6 ? `<span class="wk">${tx("weekend")}</span>` : ""}` : tx("best");
     c.onclick = () => { state.out = d; save(); update(false); };
     ob.appendChild(c);
   }
-  document.getElementById("totals-sub").textContent = `${a.name} (${state.ap}) to ${r.base}, ${r.name}. Flights from Thessaloniki.`;
+  document.getElementById("totals-sub").textContent = tx("totalsSub", apName(state.ap), state.ap, r.base, r.name);
   const box = document.getElementById("opts"); box.innerHTML = "";
   for (const n of [5, 6, 7]) {
     const o = opts[n], b = document.createElement("button");
     b.type = "button"; b.className = "opt";
     if (!o) {
       b.disabled = true;
-      b.innerHTML = `<span class="ol">${n} ski days</span><span class="on">Not possible</span><span class="os">No flight dates give ${n} days here</span>`;
+      b.innerHTML = `<span class="ol">${tx("nDays", n)}</span><span class="on">${tx("notPossible")}</span><span class="os">${tx("noDates", n)}</span>`;
     } else {
       b.setAttribute("aria-pressed", n === sel.n);
-      b.innerHTML = `<span class="ol">${n} ski days</span><span class="ot">${e0(o.total)}${o.p.est || o.t.fe ? '<span class="est">est.</span>' : ""}</span>
-        <span class="os">${e0(o.total / 2)} each · ${o.t.nights} nights · ${dfmt(o.t.od)} to ${dfmt(o.t.bd)}</span>`;
+      b.innerHTML = `<span class="ol">${tx("nDays", n)}</span><span class="ot">${e0(o.total)}${o.p.est || o.t.fe ? estTag() : ""}</span>
+        <span class="os">${tx("eachLine", e0(o.total / 2), o.t.nights, dfmt(o.t.od), dfmt(o.t.bd))}</span>`;
       b.onclick = () => { state.days = n; save(); update(false); };
     }
     box.appendChild(b);
   }
   const o = sel, t = o.t, passTot = o.p.v * 2;
   const w = v => (v / o.total * 100).toFixed(2) + "%";
-  const spare = o.spare ? ` The flights allow ${t.ski} ski days, so you have ${o.spare} spare day${o.spare > 1 ? "s" : ""} (rest, or buy a longer pass).` : "";
-  const st = o.p.est ? "estimate" : STATUS[r.status];
+  const spare = o.spare ? tx("spare", t.ski, o.spare) : "";
+  const st = o.p.est ? tx("estimate") : tx("st")[r.status];
+  const fo = `${dfmt(t.od)} ${t.o.dep} – ${t.o.arr} (${e2(t.o.eur)})`, fb = `${dfmt(t.bd)} ${t.b.dep} – ${t.b.arr} (${e2(t.b.eur)})`;
+  const which = [t.hotelIn ? tx("firstNight") : "", t.hotelOut ? tx("lastNight") : ""].filter(Boolean);
   document.getElementById("tdetail").innerHTML = `
     <div class="breakdown">
-      <div class="bar" role="img" aria-label="Flights ${e0(t.fly)}, ski bag ${e0(o.bag)}, passes ${e0(passTot)}">
+      <div class="bar" role="img" aria-label="${tx("barAria", e0(t.fly), e0(o.bag), e0(passTot))}">
         <span class="fly" style="width:${w(t.fly)}"></span><span class="bag" style="width:${w(o.bag)}"></span><span class="pass" style="width:${w(passTot)}"></span>
       </div>
-      <div class="bline"><i style="background:var(--seg-fly)"></i><span>Flights for 2${t.fe ? '<span class="est">est.</span>' : ""}<small>${esc(carrierOf(state.ap))}. Out ${dfmt(t.od)} ${t.o.dep} – ${t.o.arr} (${e2(t.o.eur)}), back ${dfmt(t.bd)} ${t.b.dep} – ${t.b.arr} (${e2(t.b.eur)}), per person</small></span><span>${e2(t.fly)}</span></div>
-      <div class="bline"><i style="background:var(--seg-bag)"></i><span>1 ski bag, out and back<small>${esc(AIRPORTS[state.ap].bagNote || "€45 per one-way flight when you book online (€50 later)")}</small></span><span>${e2(o.bag)}</span></div>
-      <div class="bline"><i style="background:var(--seg-pass)"></i><span>${o.n}-day lift pass for 2${o.p.est ? '<span class="est">est.</span>' : ""}<small>${e2(o.p.v)} per adult, ${esc(st)}</small></span><span>${e2(passTot)}</span></div>
-      <div class="bline sum"><span></span><span>Total for 2 adults<small>${e0(o.total / 2)} per person · ${e0(o.total / o.n)} per ski day</small></span><b>${e0(o.total)}</b></div>
+      <div class="bline"><i style="background:var(--seg-fly)"></i><span>${tx("flFor2")}${t.fe ? estTag() : ""}<small>${tx("flSmall", esc(carrierOf(state.ap)), fo, fb)}</small></span><span>${e2(t.fly)}</span></div>
+      <div class="bline"><i style="background:var(--seg-bag)"></i><span>${tx("bag1")}<small>${esc(tr("ap", state.ap, "bagNote", AIRPORTS[state.ap].bagNote) || tx("bagDefault"))}</small></span><span>${e2(o.bag)}</span></div>
+      <div class="bline"><i style="background:var(--seg-pass)"></i><span>${tx("passFor2", o.n)}${o.p.est ? estTag() : ""}<small>${tx("passSmall", e2(o.p.v), esc(st))}</small></span><span>${e2(passTot)}</span></div>
+      <div class="bline sum"><span></span><span>${tx("total2")}<small>${tx("totalSmall", e0(o.total / 2), e0(o.total / o.n))}</small></span><b>${e0(o.total)}</b></div>
     </div>
     <div class="facts">
-      <div class="fact"><strong>Nights</strong>${t.nights} in total: ${t.nights - t.hotel} at the resort${t.hotel ? `, ${t.hotel} near the airport (${[t.hotelIn ? "first night" : "", t.hotelOut ? "last night" : ""].filter(Boolean).join(" and ")})` : ", no airport hotel"}.</div>
-      <div class="fact"><strong>Ski days</strong>${o.n} on the pass, ${dfmt(t.first)} to ${dfmt(t.last)}.${spare}</div>
-      <div class="fact"><strong>Getting there and back</strong>${legs(o).arr.txt} ${legs(o).dep.txt}</div>
+      <div class="fact"><strong>${tx("nightsH")}</strong>${tx("nightsTxt", t.nights, t.nights - t.hotel, t.hotel, which)}</div>
+      <div class="fact"><strong>${tx("skiDaysH")}</strong>${tx("skiDaysTxt", o.n, dfmt(t.first), dfmt(t.last))}${spare}</div>
+      <div class="fact"><strong>${tx("gettingH")}</strong>${legs(o).arr.txt} ${legs(o).dep.txt}</div>
     </div>`;
 }
 
@@ -737,8 +941,8 @@ function layout() {
   gLand.selectAll("path").data(BORDERS.features).join("path")
     .attr("class", d => "country" + (["AT", "IT", "FR"].includes(d.properties.c) ? " focus" : "")).attr("d", path);
   gLabels.selectAll("*").remove();
-  for (const [t, la, lo] of CLABELS) { const [x, y] = proj([lo, la]); gLabels.append("text").attr("class", "clabel").attr("x", x).attr("y", y).text(t); }
-  for (const [t, la, lo] of CITIES) { const [x, y] = proj([lo, la]); gLabels.append("circle").attr("class", "citydot").attr("cx", x).attr("cy", y).attr("r", 1.6); gLabels.append("text").attr("class", "city").attr("x", x + 4).attr("y", y + 3.5).text(t); }
+  for (const [t, la, lo] of CLABELS) { const [x, y] = proj([lo, la]); gLabels.append("text").attr("class", "clabel").attr("x", x).attr("y", y).text(place(t)); }
+  for (const [t, la, lo] of CITIES) { const [x, y] = proj([lo, la]); gLabels.append("circle").attr("class", "citydot").attr("cx", x).attr("cy", y).attr("r", 1.6); gLabels.append("text").attr("class", "city").attr("x", x + 4).attr("y", y + 3.5).text(place(t)); }
 }
 
 function draw(refit) {
@@ -764,7 +968,7 @@ function draw(refit) {
     const g = gPts.append("g").attr("class", "resort" + (isSel ? " sel" : "")).attr("transform", `translate(${x},${y})`).on("click", () => select(d.r.id));
     g.append("circle").attr("r", isSel ? 7 : 5.5).attr("fill", band(d.rt.min));
     if (!narrow || isSel) g.append("text").attr("x", 9).attr("y", 4).text(d.r.base.replace(" am Arlberg", "").replace(" di Val Gardena", ""));
-    g.append("title").text(`${d.r.name}: ${fmtH(d.rt.min)} from ${state.ap}`);
+    g.append("title").text(tx("fromAp", d.r.name, fmtH(d.rt.min), state.ap));
   }
   gPts.selectAll(".resort.sel").raise();
   scaleMarks();
@@ -783,6 +987,8 @@ function scaleMarks() {
 
 function update(refit) { renderGate(); renderTotals(); renderFlight(); renderRows(); renderDetail(); draw(refit); }
 
+applyLang();
+document.querySelectorAll("#langsw button").forEach(b => { b.onclick = () => setLang(b.dataset.l); });
 renderNearby();
 
 Promise.all([fetch("routes.json").then(r => r.json()), fetch("borders.json").then(r => r.json())])
@@ -798,7 +1004,7 @@ Promise.all([fetch("routes.json").then(r => r.json()), fetch("borders.json").the
       clearTimeout(t); t = setTimeout(() => { layout(); draw(false); }, 120);
     }).observe(svg.node());
   })
-  .catch(() => { document.querySelector(".mapbox").innerHTML = '<p class="err">The route data didn\'t load. Reload the page to try again.</p>'; });
+  .catch(() => { document.querySelector(".mapbox").innerHTML = `<p class="err">${tx("loadErr")}</p>`; });
 </script>
 </body>
 </html>

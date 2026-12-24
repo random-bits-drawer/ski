@@ -1,6 +1,6 @@
 # Ski week planner
 
-An interactive, single-page planner for a one-week ski trip from Thessaloniki (SKG) to the big linked ski areas of Austria, Italy and France in early March 2027. It also covers Bansko and the northern Greek resorts, which you can drive to.
+An interactive, single-page planner, in Greek (default) and English, for a one-week ski trip from Thessaloniki (SKG) to the big linked ski areas of Austria, Italy and France in early March 2027. It also covers Bansko and the northern Greek resorts, which you can drive to.
 
 - **Map:** real drive routes from each arrival airport (Memmingen, Vienna, Bratislava, Bergamo, Munich) to 22 ski areas, avoiding passes that close in winter.
 - **Trip totals for 2 adults:** flights, one ski bag and lift passes for 5, 6 or 7 ski days, using the actual flight times.
@@ -8,6 +8,9 @@ An interactive, single-page planner for a one-week ski trip from Thessaloniki (S
 - **Close to home:** Bansko (BG), Kaimaktsalan, 3-5 Pigadia, Seli, Elatochori and Vasilitsa, with drive times and day-ticket prices.
 
 ## Use it
+
+The page opens in Greek. Switch with the ΕΛ / EN buttons at the top, or add `?lang=en` to the URL. The choice is remembered in the browser.
+
 
 Open `index.html` through any static web server, for example `python3 -m http.server`, then go to http://localhost:8000. It loads `routes.json` and `borders.json` next to it, so opening the file directly from disk won't work in most browsers. It also works on GitHub Pages.
 
