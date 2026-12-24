@@ -1,0 +1,22 @@
+# Ski week planner
+
+An interactive, single-page planner for a one-week ski trip from Thessaloniki (SKG) to the big linked ski areas of Austria, Italy and France in early March 2027. It also covers Bansko and the northern Greek resorts, which you can drive to.
+
+- **Map:** real drive routes from each arrival airport (Memmingen, Vienna, Bratislava, Bergamo, Munich) to 22 ski areas, avoiding passes that close in winter.
+- **Trip totals for 2 adults:** flights, one ski bag and lift passes for 5, 6 or 7 ski days, using the actual flight times.
+- **Per resort:** km of pistes, the blue/red/black split, altitude, lifts, 6-day pass price, and links (official site, piste stats, videos).
+- **Close to home:** Bansko (BG), Kaimaktsalan, 3-5 Pigadia, Seli, Elatochori and Vasilitsa, with drive times and day-ticket prices.
+
+## Use it
+
+Open `index.html` through any static web server, for example `python3 -m http.server`, then go to http://localhost:8000. It loads `routes.json` and `borders.json` next to it, so opening the file directly from disk won't work in most browsers. It also works on GitHub Pages.
+
+## Data and caveats
+
+- **Prices are snapshots, not live.** Flight fares were checked on 23 Dec 2026, and lift pass and piste data on 23–24 Dec 2026. Fares change daily, so check before booking.
+- **Routes:** [OSRM](https://project-osrm.org/) on OpenStreetMap data (© OpenStreetMap contributors), for free-flowing traffic.
+- **Piste stats:** [skiresort.info](https://www.skiresort.info/).
+- **Lift pass prices:** operators' price lists where published, otherwise third-party sites (each resort shows which).
+- **Map library:** [d3](https://d3js.org/) from a CDN.
+
+Not affiliated with any airline or resort.
