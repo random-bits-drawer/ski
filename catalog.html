@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κατάλογος πλάνων σκι</title>
+<meta name="description" content="Πλάνα εβδομάδας σκι που έφτιαξαν άλλοι σκιέρ με τη βοήθεια AI. Πάρτε ιδέες ή ζητήστε το δικό σας. / Ski week plans other skiers made with AI. Get ideas or ask for your own.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Κατάλογος πλάνων σκι / Ski plan catalog">
+<meta property="og:description" content="Πλάνα εβδομάδας σκι που έφτιαξαν άλλοι σκιέρ. Πάρτε ιδέες ή ζητήστε το δικό σας, δωρεάν. / Ski week plans by other skiers. Get ideas or ask for your own, free.">
+<meta property="og:url" content="https://random-bits-drawer.github.io/ski/catalog.html">
+<meta property="og:image" content="https://random-bits-drawer.github.io/ski/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f6f8; --panel: #ffffff; --fg: #16212b; --muted: #5b6b78; --line: #d6dee5; --chip: #eef2f5;
+  --accent: #1f5f99; --accent-soft: #dbe8f4; --warn: #b7791f; --warn-soft: #fbf1e1; --code: #f6f8fa;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f161d; --panel: #151f28; --fg: #e5edf3; --muted: #93a4b2; --line: #26333f; --chip: #1e2a35;
+  --accent: #7fb6ea; --accent-soft: #1d3247; --warn: #e2a74a; --warn-soft: #2a2316; --code: #111a22; color-scheme: dark; } }
+html[lang="el"] { --display: "Fira Sans Condensed", "Arial Narrow", sans-serif; --body: "Fira Sans", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 48px; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
+h1 { font: 700 2.1rem/1.05 var(--display); margin: 0; }
+h2 { font: 700 1.3rem/1.2 var(--display); margin: 0 0 4px; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
+.langsw { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.langsw button { font: 600 .8rem/1 var(--body); letter-spacing: .06em; border: 0; background: var(--panel); color: var(--muted); padding: 6px 10px; cursor: pointer; }
+.langsw button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.cta > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.cta p { margin: 0; color: var(--muted); font-size: .95rem; }
+.btn { display: inline-block; justify-self: start; font: 600 .95rem/1 var(--body); text-decoration: none; background: var(--accent); color: var(--panel); border-radius: 6px; padding: 10px 14px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.note { background: var(--warn-soft); border: 1px solid var(--warn); border-left-width: 5px; border-radius: 8px; padding: 10px 14px; font-size: .95rem; }
+.note p { margin: 2px 0; }
+.note strong { color: var(--warn); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters input, .filters select { font: 500 .95rem/1.2 var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.filters input { flex: 1 1 220px; }
+.cc { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc button { font: 500 .85rem/1 var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.cc button[aria-pressed="true"] { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+.count { color: var(--muted); font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.card p { margin: 0; font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips span { background: var(--chip); border-radius: 4px; padding: 2px 7px; font-size: .8rem; color: var(--muted); }
+.chips span b { color: var(--fg); font-weight: 600; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+details { border-top: 1px solid var(--line); padding-top: 6px; }
+summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.prompt { position: relative; margin-top: 6px; }
+.prompt pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; font: .82rem/1.5 ui-monospace, Consolas, monospace; background: var(--code); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px 10px 12px; padding-right: 76px; }
+.prompt button { position: absolute; top: 6px; right: 6px; font: 600 .72rem/1 var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 5px; padding: 6px 8px; cursor: pointer; }
+.prompt button.ok { background: var(--accent); color: var(--panel); }
+.hint { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+.empty { color: var(--muted); padding: 20px; text-align: center; border: 1px dashed var(--line); border-radius: 8px; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-t="h1"></h1>
+      <p class="sub" data-t="sub"></p>
+    </div>
+    <div class="langsw" role="group" data-ta="lang"><button type="button" data-l="el">ΕΛ</button><button type="button" data-l="en">EN</button></div>
+  </header>
+
+  <div class="cta">
+    <div><h2 data-t="askH"></h2><p data-t="askP"></p><a class="btn" id="askBtn" href="https://github.com/random-bits-drawer/ski/issues/new?template=plan-request.yml" data-t="askBtn"></a></div>
+    <div><h2 data-t="diyH"></h2><p data-t="diyP"></p><a class="btn ghost" id="diyBtn" href="guide.html" data-t="diyBtn"></a></div>
+  </div>
+
+  <div class="note" role="note"><p data-t="pii"></p></div>
+
+  <div class="filters">
+    <input type="search" id="q" data-tp="search">
+    <select id="from" data-ta="fromA"></select>
+    <select id="month" data-ta="monthA"></select>
+    <div class="cc" id="cc" role="group" data-ta="ccA"></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer><p data-t="foot"></p></footer>
+</div>
+<script>
+(function () {
+  var REPO = "https://github.com/random-bits-drawer/ski";
+  var T = {
+    el: {
+      doc: "Κατάλογος πλάνων σκι", lang: "Γλώσσα",
+      h1: "Κατάλογος πλάνων σκι",
+      sub: "Πλάνα εβδομάδας σκι, φτιαγμένα με τη βοήθεια AI για τα ταξίδια άλλων σκιέρ. Δείτε από πού πέταξαν, πού πήγαν και τι ζήτησαν, και πάρτε ιδέες για το δικό σας.",
+      askH: "Ζητήστε το δικό σας πλάνο", askP: "Συμπληρώστε μια σύντομη φόρμα στο GitHub (χρειάζεται δωρεάν λογαριασμό). Θα φτιαχτεί ένας σχεδιαστής για το ταξίδι σας και θα μπει εδώ.", askBtn: "Νέο αίτημα στο GitHub",
+      diyH: "Ή φτιάξτε το μόνοι σας", diyP: "Οδηγός με έτοιμα prompts για Claude, ChatGPT, Gemini ή όποιο άλλο AI.", diyBtn: "Ο οδηγός",
+      pii: "<strong>Χωρίς προσωπικά στοιχεία.</strong> Τα αιτήματα και τα πλάνα είναι δημόσια. Μη γράφετε ονόματα, email, τηλέφωνα ή κρατήσεις: αρκεί «2 ενήλικες + 1 παιδί 10 ετών, από Αθήνα, 20–27 Φεβρουαρίου». Οι τιμές σε κάθε πλάνο είναι στιγμιότυπα· ελέγξτε τες πριν κλείσετε.",
+      search: "Αναζήτηση (π.χ. Δολομίτες, παιδιά, αρχάριοι)", fromA: "Αναχώρηση από", monthA: "Μήνας", ccA: "Χώρες",
+      anyFrom: "Από παντού", anyMonth: "Όλοι οι μήνες",
+      count: function (n, t) { return n === t ? (t === 1 ? "1 πλάνο" : t + " πλάνα") : n + " από " + t + " πλάνα"; },
+      open: "Άνοιγμα πλάνου", req: function (n) { return "Αίτημα #" + n; }, orig: "αρχικό",
+      fromL: "Από", whenL: "Πότε", groupL: "Παρέα", daysL: "Μέρες σκι",
+      prompt: "Το αίτημα", copy: "Αντιγραφή", copied: "Αντιγράφηκε",
+      hint: "Αντιγράψτε το, αλλάξτε ό,τι σας αφορά και δώστε το στο AI σας μαζί με το πρώτο μήνυμα του οδηγού.",
+      empty: "Κανένα πλάνο με αυτά τα φίλτρα.", err: "Δεν φόρτωσε ο κατάλογος. Ανοίξτε τη σελίδα από web server, όχι από τον δίσκο.",
+      foot: "Κάθε πλάνο είναι ένα αντίγραφο του <a href=\"./\">αρχικού σχεδιαστή</a>, προσαρμοσμένο με AI. Ο κώδικας είναι στο <a href=\"" + REPO + "\">GitHub</a>. Δεν έχουμε σχέση με καμία αεροπορική εταιρεία, θέρετρο ή εταιρεία AI.",
+      lv: { beginner: "αρχάριοι", intermediate: "μέτριοι", advanced: "προχωρημένοι", mixed: "ανάμεικτο" },
+      cn: { AT: "Αυστρία", IT: "Ιταλία", FR: "Γαλλία", CH: "Ελβετία", DE: "Γερμανία", SI: "Σλοβενία", BG: "Βουλγαρία", GR: "Ελλάδα", AD: "Ανδόρα", ES: "Ισπανία", NO: "Νορβηγία", SE: "Σουηδία", FI: "Φινλανδία", SK: "Σλοβακία", PL: "Πολωνία", CZ: "Τσεχία", RO: "Ρουμανία" },
+      mo: ["Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος", "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος"],
+      ap: { SKG: "Θεσσαλονίκη", ATH: "Αθήνα", HER: "Ηράκλειο", CHQ: "Χανιά", KLX: "Καλαμάτα", JMK: "Μύκονος", RHO: "Ρόδος", LCA: "Λάρνακα", PFO: "Πάφος", SOF: "Σόφια", IOA: "Ιωάννινα", VOL: "Βόλος", KVA: "Καβάλα", PVK: "Πρέβεζα" }
+    },
+    en: {
+      doc: "Ski plan catalog", lang: "Language",
+      h1: "Ski plan catalog",
+      sub: "Ski week plans, made with the help of AI for other skiers' trips. See where they flew from, where they went and what they asked for, and get ideas for your own.",
+      askH: "Ask for your own plan", askP: "Fill in a short form on GitHub (you need a free account). A planner will be made for your trip and added here.", askBtn: "New request on GitHub",
+      diyH: "Or make it yourself", diyP: "A guide with ready-made prompts for Claude, ChatGPT, Gemini or any other AI.", diyBtn: "The guide",
+      pii: "<strong>No personal information.</strong> Requests and plans are public. Don't write names, emails, phone numbers or bookings: \"2 adults + 1 child aged 10, from Athens, 20–27 February\" is enough. Prices in every plan are snapshots; check them before you book.",
+      search: "Search (e.g. Dolomites, children, beginners)", fromA: "Departing from", monthA: "Month", ccA: "Countries",
+      anyFrom: "From anywhere", anyMonth: "All months",
+      count: function (n, t) { return n === t ? (t === 1 ? "1 plan" : t + " plans") : n + " of " + t + " plans"; },
+      open: "Open the plan", req: function (n) { return "Request #" + n; }, orig: "original",
+      fromL: "From", whenL: "When", groupL: "Group", daysL: "Ski days",
+      prompt: "The request", copy: "Copy", copied: "Copied",
+      hint: "Copy it, change what applies to you, and give it to your AI together with the guide's first message.",
+      empty: "No plans match these filters.", err: "The catalog didn't load. Open the page from a web server, not from disk.",
+      foot: "Each plan is a copy of the <a href=\"./?lang=en\">original planner</a>, adapted with AI. The code is on <a href=\"" + REPO + "\">GitHub</a>. Not affiliated with any airline, resort or AI company.",
+      lv: { beginner: "beginners", intermediate: "intermediate", advanced: "advanced", mixed: "mixed" },
+      cn: { AT: "Austria", IT: "Italy", FR: "France", CH: "Switzerland", DE: "Germany", SI: "Slovenia", BG: "Bulgaria", GR: "Greece", AD: "Andorra", ES: "Spain", NO: "Norway", SE: "Sweden", FI: "Finland", SK: "Slovakia", PL: "Poland", CZ: "Czechia", RO: "Romania" },
+      mo: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      ap: { SKG: "Thessaloniki", ATH: "Athens", HER: "Heraklion", CHQ: "Chania", KLX: "Kalamata", JMK: "Mykonos", RHO: "Rhodes", LCA: "Larnaca", PFO: "Paphos", SOF: "Sofia", IOA: "Ioannina", VOL: "Volos", KVA: "Kavala", PVK: "Preveza" }
+    }
+  };
+  var L = "el";
+  try { var q = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("skilang"); L = q === "en" || q === "el" ? q : s === "en" ? "en" : "el"; } catch (e) {}
+  var PLANS = null, CC = {}, ERR = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var norm = function (v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ς/g, "σ"); };
+  var pick = function (v) { return v && typeof v === "object" ? (v[L] || v.en || v.el || "") : (v || ""); };
+  var t = function (k) { return T[L][k]; };
+  var apName = function (c) { return T[L].ap[c] ? T[L].ap[c] + " (" + c + ")" : c; };
+  var cName = function (c) { return T[L].cn[c] || c; };
+  var moName = function (m) { var p = (m || "").split("-"); return p.length === 2 ? T[L].mo[+p[1] - 1] + " " + p[0] : m; };
+  var href = function (u) { return L === "en" && !/^https?:/.test(u) ? u + (u.indexOf("?") < 0 ? "?" : "&") + "lang=en" : u; };
+
+  function applyLang() {
+    document.documentElement.lang = L; document.title = t("doc");
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.innerHTML = t(e.dataset.t); });
+    document.querySelectorAll("[data-ta]").forEach(function (e) { e.setAttribute("aria-label", t(e.dataset.ta)); });
+    document.querySelectorAll("[data-tp]").forEach(function (e) { e.placeholder = t(e.dataset.tp); });
+    document.querySelectorAll(".langsw button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === L); });
+    $("diyBtn").href = href("guide.html");
+    $("q").setAttribute("aria-label", t("search"));
+  }
+  function fillFilters() {
+    var f = $("from").value, m = $("month").value;
+    var froms = [], months = [], ccs = [];
+    PLANS.forEach(function (p) {
+      if (p.from && froms.indexOf(p.from) < 0) froms.push(p.from);
+      if (p.month && months.indexOf(p.month) < 0) months.push(p.month);
+      (p.countries || []).forEach(function (c) { if (ccs.indexOf(c) < 0) ccs.push(c); });
+    });
+    months.sort();
+    $("from").innerHTML = '<option value="">' + esc(t("anyFrom")) + "</option>" + froms.map(function (c) { return '<option value="' + esc(c) + '">' + esc(apName(c)) + "</option>"; }).join("");
+    $("month").innerHTML = '<option value="">' + esc(t("anyMonth")) + "</option>" + months.map(function (c) { return '<option value="' + esc(c) + '">' + esc(moName(c)) + "</option>"; }).join("");
+    $("from").value = f; $("month").value = m;
+    $("cc").innerHTML = ccs.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + !!CC[c] + '">' + esc(cName(c)) + "</button>"; }).join("");
+    $("cc").querySelectorAll("button").forEach(function (b) { b.onclick = function () { CC[b.dataset.c] = !CC[b.dataset.c]; b.setAttribute("aria-pressed", !!CC[b.dataset.c]); render(); }; });
+  }
+  function text(p) {
+    return [pick(p.title), pick(p.summary), pick(p.group), pick(p.when), pick(p.prompt), p.prompt && p.prompt.el, p.prompt && p.prompt.en, apName(p.from), (p.countries || []).map(cName).join(" "), T[L].lv[p.level] || ""].join(" ");
+  }
+  function render() {
+    if (ERR) { $("grid").innerHTML = '<div class="empty">' + esc(t("err")) + "</div>"; return; }
+    if (!PLANS) return;
+    var q = norm($("q").value.trim()), f = $("from").value, m = $("month").value;
+    var sel = Object.keys(CC).filter(function (k) { return CC[k]; });
+    var list = PLANS.filter(function (p) {
+      if (f && p.from !== f) return false;
+      if (m && p.month !== m) return false;
+      if (sel.length && !sel.some(function (c) { return (p.countries || []).indexOf(c) >= 0; })) return false;
+      if (q) { var tx = norm(text(p)); if (q.split(/\s+/).some(function (w) { return tx.indexOf(w) < 0; })) return false; }
+      return true;
+    });
+    $("count").textContent = t("count")(list.length, PLANS.length);
+    $("grid").innerHTML = list.length ? list.map(card).join("") : '<div class="empty">' + esc(t("empty")) + "</div>";
+    $("grid").querySelectorAll(".prompt button").forEach(function (b) {
+      b.onclick = function () {
+        var s = b.previousElementSibling.textContent;
+        var done = function () { b.textContent = t("copied"); b.classList.add("ok"); setTimeout(function () { b.textContent = t("copy"); b.classList.remove("ok"); }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, done); else done();
+      };
+    });
+  }
+  function card(p) {
+    var chips = [
+      p.from ? "<span>" + esc(t("fromL")) + " <b>" + esc(apName(p.from)) + "</b></span>" : "",
+      pick(p.when) ? "<span>" + esc(t("whenL")) + " <b>" + esc(pick(p.when)) + "</b></span>" : "",
+      pick(p.group) ? "<span>" + esc(t("groupL")) + " <b>" + esc(pick(p.group)) + "</b></span>" : "",
+      p.days ? "<span>" + esc(t("daysL")) + " <b>" + esc(p.days) + "</b></span>" : "",
+      p.level && T[L].lv[p.level] ? "<span><b>" + esc(T[L].lv[p.level]) + "</b></span>" : "",
+      (p.countries || []).length ? "<span>" + esc(p.countries.map(cName).join(" · ")) + "</span>" : ""
+    ].join("");
+    var pr = pick(p.prompt);
+    return '<article class="card"><h2>' + esc(pick(p.title)) + "</h2>" +
+      (pick(p.summary) ? "<p>" + esc(pick(p.summary)) + "</p>" : "") +
+      '<div class="chips">' + chips + "</div>" +
+      '<div class="acts"><a class="btn" href="' + esc(href(p.url)) + '">' + esc(t("open")) + "</a>" +
+      (p.issue ? '<a href="' + REPO + "/issues/" + encodeURIComponent(p.issue) + '">' + esc(t("req")(p.issue)) + "</a>" : "") + "</div>" +
+      (pr ? "<details><summary>" + esc(t("prompt")) + '</summary><div class="prompt"><pre>' + esc(pr) + '</pre><button type="button">' + esc(t("copy")) + '</button></div><p class="hint">' + esc(t("hint")) + "</p></details>" : "") +
+      "</article>";
+  }
+  function setLang(l) {
+    L = l; try { localStorage.setItem("skilang", l); } catch (e) {}
+    applyLang(); if (PLANS) fillFilters(); render();
+  }
+  document.querySelectorAll(".langsw button").forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+  ["q", "from", "month"].forEach(function (id) { $(id).addEventListener("input", render); });
+  applyLang();
+  fetch("plans/plans.json").then(function (r) { return r.json(); }).then(function (d) {
+    PLANS = d.slice().sort(function (a, b) { return (b.added || "").localeCompare(a.added || ""); });
+    fillFilters(); render();
+  }).catch(function () { ERR = true; render(); });
+})();
+</script>
+</body>
+</html>

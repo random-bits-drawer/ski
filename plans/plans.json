@@ -1,0 +1,27 @@
+[
+  {
+    "id": "skg-alps-mar-2027",
+    "url": "./",
+    "added": "2026-12-25",
+    "issue": null,
+    "from": "SKG",
+    "month": "2027-03",
+    "countries": ["AT", "IT", "FR", "BG", "GR"],
+    "days": "5–7",
+    "level": "mixed",
+    "title": {
+      "el": "Θεσσαλονίκη → Άλπεις, αρχές Μαρτίου 2027",
+      "en": "Thessaloniki → the Alps, early March 2027"
+    },
+    "summary": {
+      "el": "Ο αρχικός σχεδιαστής: 22 μεγάλα συνδεδεμένα χιονοδρομικά σε Αυστρία, Ιταλία και Γαλλία (Τιρόλο, Δολομίτες, Σαμονί και άλλα), πτήσεις Ryanair και Aegean προς 5 αεροδρόμια, χρόνοι οδήγησης, τιμές pass και σύνολα. Μαζί Μπάνσκο και Βόρεια Ελλάδα.",
+      "en": "The original planner: 22 big linked ski areas in Austria, Italy and France (Tyrol, the Dolomites, Chamonix and more), Ryanair and Aegean flights to 5 airports, drive times, lift pass prices and totals. Plus Bansko and northern Greece."
+    },
+    "group": { "el": "2 ενήλικες, 1 σάκος σκι", "en": "2 adults, 1 ski bag" },
+    "when": { "el": "αρχές Μαρτίου 2027", "en": "early March 2027" },
+    "prompt": {
+      "el": "Σχεδίασε μια εβδομάδα σκι για 2 ενήλικες από Θεσσαλονίκη, την πρώτη εβδομάδα του Μαρτίου 2027. Βρες τις πτήσεις Ryanair προς αεροδρόμια κοντά στις Άλπεις, με ώρες, ώστε να ξέρουμε πόσες μέρες σκι βγαίνουν. Δείξε σε διαδραστικό χάρτη τις μεγάλες συνδεδεμένες χιονοδρομικές περιοχές σε Αυστρία, Ιταλία και Γαλλία, με πραγματικές διαδρομές οδήγησης από κάθε αεροδρόμιο και τιμές 6ήμερου pass. Βάλε σύνολα για πτήσεις, έναν σάκο σκι και pass, για 5, 6 και 7 μέρες σκι, και στοιχεία για κάθε θέρετρο (km πιστών, μπλε/κόκκινες/μαύρες, σύνδεσμοι).",
+      "en": "Plan a ski week for 2 adults from Thessaloniki, the first week of March 2027. Find the Ryanair flights to airports near the Alps, with times, so we know how many ski days we get. Show the big linked ski areas in Austria, Italy and France on an interactive map, with real drive routes from each airport and 6-day pass prices. Add totals for flights, one ski bag and passes for 5, 6 and 7 ski days, and details for each resort (piste km, blue/red/black split, links)."
+    }
+  }
+]

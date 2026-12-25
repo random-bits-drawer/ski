@@ -1,0 +1,100 @@
+name: "Ζητήστε ένα πλάνο σκι / Request a ski plan"
+description: "Περιγράψτε το ταξίδι σας και θα φτιαχτεί ένας προσαρμοσμένος σχεδιαστής. / Describe your trip and a customised planner will be made for it."
+title: "[Πλάνο / Plan] "
+labels: ["plan request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ⚠️ Χωρίς προσωπικά στοιχεία / No personal information
+        **Ελληνικά:** Τα αιτήματα είναι **δημόσια** και θα μπουν στον [κατάλογο](https://random-bits-drawer.github.io/ski/catalog.html) για να παίρνουν ιδέες κι άλλοι. Μη γράψετε ονόματα, email, τηλέφωνα, διευθύνσεις, κωδικούς κράτησης ή στοιχεία διαβατηρίου. Αρκεί κάτι σαν «2 ενήλικες + 2 παιδιά (9 και 14), από Αθήνα, 20–27 Φεβρουαρίου 2027».
+
+        **English:** Requests are **public** and go into the [catalog](https://random-bits-drawer.github.io/ski/catalog.html) so others can get ideas from them. Don't write names, emails, phone numbers, addresses, booking references or passport details. Something like "2 adults + 2 children (9 and 14), from Athens, 20–27 February 2027" is enough.
+
+        Θέλετε να το φτιάξετε μόνοι σας; / Want to do it yourself? [Οδηγός / Guide](https://random-bits-drawer.github.io/ski/guide.html)
+  - type: input
+    id: from
+    attributes:
+      label: "Από πού / From where"
+      description: "Αεροδρόμιο ή πόλη αναχώρησης. / Departure airport or city."
+      placeholder: "π.χ. Αθήνα (ATH) / e.g. Athens (ATH)"
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: "Πότε / When"
+      description: "Ημερομηνίες και πόσο ευέλικτες είναι. / Dates and how flexible they are."
+      placeholder: "π.χ. 20–27 Φεβ 2027, ±3 μέρες / e.g. 20–27 Feb 2027, ±3 days"
+    validations:
+      required: true
+  - type: input
+    id: group
+    attributes:
+      label: "Παρέα / Group"
+      description: "Πόσοι και ηλικίες παιδιών, χωρίς ονόματα. Πόσοι σάκοι σκι; / How many, and children's ages, no names. How many ski bags?"
+      placeholder: "π.χ. 2 ενήλικες + 2 παιδιά (9, 14), 2 σάκοι σκι / e.g. 2 adults + 2 children (9, 14), 2 ski bags"
+    validations:
+      required: true
+  - type: dropdown
+    id: days
+    attributes:
+      label: "Μέρες σκι / Ski days"
+      options:
+        - "2–3"
+        - "4–5"
+        - "6–7"
+        - "Ευέλικτο / Flexible"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Επίπεδο / Level"
+      options:
+        - "Αρχάριοι / Beginners"
+        - "Μέτριοι / Intermediate"
+        - "Προχωρημένοι / Advanced"
+        - "Ανάμεικτο / Mixed"
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: "Πού θέλετε να πάτε / Where you'd like to go"
+      description: "Χώρες, περιοχές ή θέρετρα, ή «δεν ξέρω, προτείνετε». / Countries, regions or resorts, or \"no idea, suggest some\"."
+      placeholder: "π.χ. Δολομίτες ή Τιρόλο, όχι πάνω από 3 ώρες οδήγηση από το αεροδρόμιο / e.g. Dolomites or Tyrol, no more than 3 hours' drive from the airport"
+  - type: input
+    id: budget
+    attributes:
+      label: "Προϋπολογισμός ανά άτομο (προαιρετικό) / Budget per person (optional)"
+      placeholder: "π.χ. 600 € για πτήσεις και pass / e.g. €600 for flights and passes"
+  - type: textarea
+    id: request
+    attributes:
+      label: "Τι άλλο θέλετε, ή το prompt σας / Anything else, or your prompt"
+      description: "Ό,τι θέλετε να δείχνει ή να υπολογίζει η σελίδα. Αν δοκιμάσατε ήδη ένα prompt, επικολλήστε το εδώ. / Whatever you want the page to show or work out. If you already tried a prompt, paste it here."
+      placeholder: "π.χ. Ενοικίαση αυτοκινήτου και διαμονή στα σύνολα, μόνο απευθείας πτήσεις, σχολή σκι για τα παιδιά. / e.g. Car hire and accommodation in the totals, direct flights only, ski school for the children."
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: "Γλώσσα σελίδας / Page language"
+      options:
+        - "Ελληνικά και English / Greek and English"
+        - "Μόνο Ελληνικά / Greek only"
+        - "English only"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "Επιβεβαίωση / Confirm"
+      options:
+        - label: "Δεν έγραψα προσωπικά στοιχεία. / I haven't included any personal information."
+          required: true
+        - label: "Συμφωνώ να δημοσιευτούν το αίτημα και το πλάνο στον κατάλογο. / I agree that this request and the plan can be published in the catalog."
+          required: true
+        - label: "Καταλαβαίνω ότι οι τιμές είναι ενδεικτικές και πρέπει να τις ελέγξω πριν κλείσω. / I understand the prices are indicative and I must check them before booking."
+          required: true

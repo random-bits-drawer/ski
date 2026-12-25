@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Οδηγός: προσαρμόστε τον σχεδιαστή με ένα AI</title>
+<meta name="description" content="Έτοιμα prompts για Claude, ChatGPT, Gemini: άλλες ημερομηνίες, αεροδρόμιο, παρέα ή θέρετρα. / Ready-made prompts for any AI: other dates, airports, groups or resorts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Φτιάξτε τον δικό σας σχεδιαστή σκι με ένα AI / Make your own ski planner with an AI">
+<meta property="og:description" content="Έτοιμα prompts για Claude, ChatGPT, Gemini: άλλες ημερομηνίες, αεροδρόμιο, παρέα ή θέρετρα. / Ready-made prompts for any AI: other dates, airports, groups or resorts.">
+<meta property="og:url" content="https://random-bits-drawer.github.io/ski/guide.html">
+<meta property="og:image" content="https://random-bits-drawer.github.io/ski/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap">
 <style>
@@ -66,6 +77,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="note" role="note">
   <p><strong>Σημείωση.</strong> Ο σχεδιαστής φτιάχτηκε για ένα συγκεκριμένο ταξίδι: 2 ενήλικες από τη Θεσσαλονίκη, πρώτη εβδομάδα Μαρτίου 2027. Οι τιμές πτήσεων και ski pass είναι στιγμιότυπα του Δεκεμβρίου 2026, όχι ζωντανές τιμές.</p>
   <p>Τα μοντέλα AI κάνουν λάθη και μερικές φορές επινοούν τιμές, δρομολόγια και ώρες πτήσεων. Πριν κλείσετε οτιδήποτε, ελέγξτε κάθε αριθμό στην πηγή του (αεροπορική, θέρετρο). Οι οδηγίες εδώ δουλεύουν με κάθε LLM, όχι μόνο με το Claude.</p>
+  <p>Δεν θέλετε να το κάνετε μόνοι σας; <a href="#el-ask">Ζητήστε έτοιμο πλάνο</a>, ή πάρτε ιδέες από τα πλάνα άλλων στον <a href="catalog.html">κατάλογο</a>.</p>
 </div>
 
 <div class="box">
@@ -77,6 +89,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     <li><a href="#el-ex">Παραδείγματα</a></li>
     <li><a href="#el-test">Δοκιμή και δημοσίευση</a></li>
     <li><a href="#el-care">Τι να προσέχετε</a></li>
+    <li><a href="#el-ask">Ζητήστε έτοιμο πλάνο</a></li>
   </ol>
 </div>
 
@@ -197,8 +210,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   <li><b>Σεβαστείτε τις δωρεάν υπηρεσίες.</b> Ο δημόσιος server του OSRM και το skiresort.info είναι για ελαφριά χρήση: λίγα αιτήματα, όχι μαζική λήψη.</li>
 </ul>
 
+<h2 id="el-ask">7. Ζητήστε έτοιμο πλάνο</h2>
+<p>Αν δεν θέλετε να ασχοληθείτε, περιγράψτε το ταξίδι σας και θα σας φτιαχτεί ένας σχεδιαστής. Όλα τα πλάνα μπαίνουν στον <a href="catalog.html">κατάλογο</a>, για να παίρνουν ιδέες κι άλλοι σκιέρ.</p>
+<ol>
+  <li>Φτιάξτε δωρεάν λογαριασμό στο <a href="https://github.com/signup">GitHub</a>, αν δεν έχετε. Πριν γράψετε οτιδήποτε, ενεργοποιήστε το <b>Keep my email addresses private</b> (Settings → Emails).</li>
+  <li>Ανοίξτε τη <a href="https://github.com/random-bits-drawer/ski/issues/new?template=plan-request.yml">φόρμα αιτήματος</a>.</li>
+  <li>Συμπληρώστε από πού, πότε, ποιοι είστε (μόνο αριθμός και ηλικίες), πόσες μέρες, επίπεδο, και ό,τι άλλο θέλετε. Αν έχετε ήδη δοκιμάσει ένα prompt, επικολλήστε το.</li>
+  <li>Πατήστε <b>Create</b> ή <b>Submit new issue</b>. Όταν το πλάνο είναι έτοιμο, θα δείτε τον σύνδεσμο ως σχόλιο στο αίτημα και θα πάρετε ειδοποίηση.</li>
+</ol>
+<div class="note" role="note"><p><strong>Χωρίς προσωπικά στοιχεία.</strong> Τα αιτήματα στο GitHub είναι δημόσια, και φαίνεται το όνομα χρήστη σας στο GitHub. Μη γράφετε ονόματα, email, τηλέφωνα, διευθύνσεις ή κρατήσεις. Αρκεί «2 ενήλικες + 2 παιδιά (9 και 14), από Αθήνα, 20–27 Φεβρουαρίου 2027, αρχάριοι, μέχρι 3 ώρες οδήγηση».</p></div>
+
 <footer>
-  <p><a href="./">← Πίσω στον σχεδιαστή</a> · <a href="https://github.com/random-bits-drawer/ski">GitHub</a> · Δεν έχουμε σχέση με καμία αεροπορική εταιρεία, θέρετρο ή εταιρεία AI.</p>
+  <p><a href="./">← Πίσω στον σχεδιαστή</a> · <a href="catalog.html">Κατάλογος πλάνων</a> · <a href="https://github.com/random-bits-drawer/ski">GitHub</a> · Δεν έχουμε σχέση με καμία αεροπορική εταιρεία, θέρετρο ή εταιρεία AI.</p>
 </footer>
 </div>
 
@@ -215,6 +238,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="note" role="note">
   <p><strong>Note.</strong> The planner was built for one specific trip: 2 adults from Thessaloniki, the first week of March 2027. Its flight and lift pass prices are snapshots from December 2026, not live prices.</p>
   <p>AI models make mistakes, and sometimes they invent prices, routes and flight times. Before you book anything, check every number at its source (the airline, the resort). The advice here works with any LLM, not just Claude.</p>
+  <p>Rather not do it yourself? <a href="#en-ask">Ask for a ready plan</a>, or get ideas from other people's plans in the <a href="catalog.html?lang=en">catalog</a>.</p>
 </div>
 
 <div class="box">
@@ -226,6 +250,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     <li><a href="#en-ex">Examples</a></li>
     <li><a href="#en-test">Test and publish</a></li>
     <li><a href="#en-care">What to watch for</a></li>
+    <li><a href="#en-ask">Ask for a ready plan</a></li>
   </ol>
 </div>
 
@@ -346,8 +371,18 @@ I want a map with the arrival airports and the resorts, the drive time to each, 
   <li><b>Be kind to free services.</b> The public OSRM server and skiresort.info are for light use: a few requests, not bulk downloads.</li>
 </ul>
 
+<h2 id="en-ask">7. Ask for a ready plan</h2>
+<p>If you'd rather not do it yourself, describe your trip and a planner will be made for you. Every plan goes into the <a href="catalog.html?lang=en">catalog</a>, so other skiers can get ideas from it.</p>
+<ol>
+  <li>Make a free <a href="https://github.com/signup">GitHub</a> account if you don't have one. Before you write anything, turn on <b>Keep my email addresses private</b> (Settings → Emails).</li>
+  <li>Open the <a href="https://github.com/random-bits-drawer/ski/issues/new?template=plan-request.yml">request form</a>.</li>
+  <li>Fill in where from, when, who you are (numbers and ages only), how many days, your level, and anything else you want. If you've already tried a prompt, paste it in.</li>
+  <li>Click <b>Create</b> or <b>Submit new issue</b>. When the plan is ready, the link is posted as a comment on your request and you get a notification.</li>
+</ol>
+<div class="note" role="note"><p><strong>No personal information.</strong> GitHub requests are public, and your GitHub username shows. Don't write names, emails, phone numbers, addresses or bookings. "2 adults + 2 children (9 and 14), from Athens, 20–27 February 2027, beginners, up to 3 hours' drive" is enough.</p></div>
+
 <footer>
-  <p><a href="./?lang=en">← Back to the planner</a> · <a href="https://github.com/random-bits-drawer/ski">GitHub</a> · Not affiliated with any airline, resort or AI company.</p>
+  <p><a href="./?lang=en">← Back to the planner</a> · <a href="catalog.html?lang=en">Plan catalog</a> · <a href="https://github.com/random-bits-drawer/ski">GitHub</a> · Not affiliated with any airline, resort or AI company.</p>
 </footer>
 </div>
 
@@ -373,7 +408,10 @@ I want a map with the arrival airports and the resorts, the drive time to each, 
     };
   });
   function fallback(t) { var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
+  var h = location.hash.slice(1);
+  if (/^(el|en)-/.test(h)) L = h.slice(0, 2);
   set(L);
+  if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
 })();
 </script>
 </body>

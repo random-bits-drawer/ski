@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Οδηγός: φτιάξτε το μόνοι σας με ένα AI / Guide: do it yourself with an AI"
+    url: https://random-bits-drawer.github.io/ski/guide.html
+    about: "Έτοιμα prompts για Claude, ChatGPT, Gemini. / Ready-made prompts for Claude, ChatGPT, Gemini."
+  - name: "Κατάλογος πλάνων / Plan catalog"
+    url: https://random-bits-drawer.github.io/ski/catalog.html
+    about: "Ιδέες από τα πλάνα άλλων. / Ideas from other people's plans."

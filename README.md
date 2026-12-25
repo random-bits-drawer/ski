@@ -16,7 +16,9 @@ Open `index.html` through any static web server, for example `python3 -m http.se
 
 ## Make it your own
 
-[guide.html](https://random-bits-drawer.github.io/ski/guide.html) is a companion guide, in Greek and English, to adapting the planner with Claude, ChatGPT, Gemini or any other AI. It covers other dates, home airports, groups and resorts, and has copy-ready prompts.
+- **Do it yourself:** [guide.html](https://random-bits-drawer.github.io/ski/guide.html) is a companion guide, in Greek and English, to adapting the planner with Claude, ChatGPT, Gemini or any other AI. It covers other dates, home airports, groups and resorts, and has copy-ready prompts.
+- **Ask for a plan:** open a [plan request](https://github.com/random-bits-drawer/ski/issues/new?template=plan-request.yml). Requests are public, so leave out names, emails, phone numbers and bookings. Group size and ages are enough.
+- **Get ideas:** the [catalog](https://random-bits-drawer.github.io/ski/catalog.html) lists every plan made so far, with the request behind it. Plans live in [`plans/`](plans/), and [`plans/README.md`](plans/README.md) explains how a request becomes a plan.
 
 ## Data and caveats
 
