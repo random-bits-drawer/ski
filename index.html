@@ -54,6 +54,8 @@ html[lang="el"] { --display: "Fira Sans Condensed", "Roboto Condensed", "Arial N
 .langsw { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .langsw button { font: 600 .8rem/1 var(--body); letter-spacing: .06em; border: 0; background: var(--panel); color: var(--muted); padding: 6px 10px; cursor: pointer; }
 .langsw button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.guide-note { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--accent-soft); font-size: .9rem; }
+.guide-note a { color: var(--accent); font-weight: 600; }
 .gate { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .gate button { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .04em; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 7px 12px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
 .gate button small { font-family: var(--body); font-weight: 500; font-size: .78rem; letter-spacing: 0; color: var(--muted); }
@@ -221,6 +223,8 @@ button:focus-visible, .row:focus-visible, a:focus-visible { outline: 2px solid v
     </div>
   </header>
 
+  <p class="guide-note" role="note" data-i18n="guideNote"><b>Planning your own trip?</b> Other dates, airport, group or resorts: see the <a href="https://random-bits-drawer.github.io/ski/guide.html?lang=en">guide to adapting this planner with Claude, ChatGPT or any other AI</a>.</p>
+
   <section class="totals" aria-labelledby="totals-title">
     <div class="totals-h">
       <div><h2 id="totals-title" data-i18n="totalsTitle">Trip totals for 2 adults</h2><p class="tsub" id="totals-sub"></p></div>
@@ -278,6 +282,7 @@ const EL = () => LANG === "el";
 const I18N = {
   en: {
     docTitle: "Ski Week, March 2027",
+    guideNote: "<b>Planning your own trip?</b> Other dates, airport, group or resorts: see the <a href=\"https://random-bits-drawer.github.io/ski/guide.html?lang=en\">guide to adapting this planner with Claude, ChatGPT or any other AI</a>.",
     title: "Ski Week, March 2027",
     sub: "Big linked ski areas in Austria, Italy and France, with real drive routes from the four Ryanair airports you can reach from Thessaloniki that week, plus Munich on Aegean (indicative fares). Pick an airport, then a resort.",
     totalsTitle: "Trip totals for 2 adults", keyFly: "Flights for 2", keyBag: "1 ski bag, out and back", keyPass: "Lift passes for 2",
@@ -325,6 +330,7 @@ const I18N = {
   },
   el: {
     docTitle: "Εβδομάδα σκι, Μάρτιος 2027",
+    guideNote: "<b>Σχεδιάζετε το δικό σας ταξίδι;</b> Άλλες ημερομηνίες, αεροδρόμιο, παρέα ή θέρετρα: δείτε τον <a href=\"https://random-bits-drawer.github.io/ski/guide.html?lang=el\">οδηγό για να προσαρμόσετε τον σχεδιαστή με το Claude, το ChatGPT ή άλλο AI</a>.",
     title: "Εβδομάδα σκι, Μάρτιος 2027",
     sub: "Μεγάλα συνδεδεμένα χιονοδρομικά σε Αυστρία, Ιταλία και Γαλλία, με πραγματικές οδικές διαδρομές από τα τέσσερα αεροδρόμια της Ryanair που φτάνετε από τη Θεσσαλονίκη εκείνη την εβδομάδα, συν το Μόναχο με την Aegean (ενδεικτικές τιμές). Διαλέξτε αεροδρόμιο και μετά χιονοδρομικό.",
     totalsTitle: "Συνολικό κόστος για 2 ενήλικες", keyFly: "Πτήσεις για 2", keyBag: "1 θήκη σκι, πήγαινε-έλα", keyPass: "Ski pass για 2",

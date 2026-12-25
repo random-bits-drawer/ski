@@ -14,6 +14,10 @@ The page opens in Greek. Switch with the ΕΛ / EN buttons at the top, or add `?
 
 Open `index.html` through any static web server, for example `python3 -m http.server`, then go to http://localhost:8000. It loads `routes.json` and `borders.json` next to it, so opening the file directly from disk won't work in most browsers. It also works on GitHub Pages.
 
+## Make it your own
+
+[guide.html](https://random-bits-drawer.github.io/ski/guide.html) is a companion guide, in Greek and English, to adapting the planner with Claude, ChatGPT, Gemini or any other AI. It covers other dates, home airports, groups and resorts, and has copy-ready prompts.
+
 ## Data and caveats
 
 - **Prices are snapshots, not live.** Flight fares were checked on 23 Dec 2026, and lift pass and piste data on 23–24 Dec 2026. Fares change daily, so check before booking.
